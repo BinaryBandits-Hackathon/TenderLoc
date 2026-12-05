@@ -1,6 +1,6 @@
 # 03 · Architecture (planned)
 
-> **This is a design, not code.** Under the competition rules (§5.2, §5.3), backend, database, API and AI implementation starts **Dec 11, 2026, 12:00 PM** and is built in small daily commits. Nothing here has been measured yet; see [05 Evaluation plan](05-evaluation-plan.md).
+> **This is a design, not code.** Under the competition rules (§5.2, §5.3), backend, database, API and AI implementation starts **Dec 11, 2026, 12:00 PM** and is built in small daily commits. Nothing here has been measured yet; see [05 Evaluation plan](docs/05-evaluation-plan.md).
 
 ## Principles
 
@@ -91,7 +91,7 @@ Low-confidence clauses are shown to the contractor to check. An optional LLM fal
 
 ## 4 · Rule engine
 
-**12 deterministic checks** ([04 Checks spec](04-checks-spec.md)). Each check is a pure function:
+**12 deterministic checks** ([04 Checks spec](docs/04-checks-spec.md)). Each check is a pure function:
 
 `requirements + confirmed facts + date → finding {pass | fail | missing | warn | unsure, clause, evidence, fix (bn/en)}`
 

@@ -74,7 +74,7 @@ npm run build    # static export to frontend/out/ (deployed on Cloudflare Pages)
 |---|---|
 | [01 Problem](docs/01-problem.md) | The rejection rules, root cause, who is affected |
 | [02 User flow](docs/02-user-flow.md) | The contractor's journey, screen by screen |
-| [03 Architecture](docs/03-architecture.md) | Planned system: reading ladder, confirmation gate, rule engine, stack, hosting |
+| [03 Architecture](ARCHITECTURE.md) | Planned system: reading ladder, confirmation gate, rule engine, stack, hosting |
 | [04 Checks spec](docs/04-checks-spec.md) | The 12 MVP checks and the clauses they come from |
 | [05 Evaluation plan](docs/05-evaluation-plan.md) | Test data and metric **targets** (no results yet) |
 | [06 Build plan](docs/06-build-plan.md) | Dec 11–20, day by day, four lanes |
