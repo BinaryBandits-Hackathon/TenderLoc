@@ -127,10 +127,10 @@ All research figures come from our own field interviews, public e-GP/BPPA pages 
 
 | Member | Lane from Dec 11 |
 |---|---|
-| Hasin Ishrak Labib | _[lane]_ |
-| Kazi Walid Hasan | _[lane]_ |
-| Tijul Kabir Toha | _[lane]_ |
-| S.M. Luban Mahafuz | _[lane]_ |
+| Hasin Ishrak Labib | App & UX |
+| Kazi Walid Hasan | Document Reading |
+| Tijul Kabir Toha | Platform & Security |
+| S.M. Luban Mahafuz | Tender Rules & Alerts |
 
 **Lanes:** App & UX · Platform & Security · Document Reading · Tender Rules & Alerts — see [build plan](docs/06-build-plan.md).
 
