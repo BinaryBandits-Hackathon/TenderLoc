@@ -167,6 +167,12 @@ export default function Onboarding() {
                 autoComplete="organization"
               />
               <ProfileForm />
+              {(s.workTypes.length === 0 || s.districts.length === 0) && (
+                <div className="mt-5 rounded-xl border-2 border-bad/40 bg-bad-soft p-3 text-[15px] font-semibold text-bad" role="status">
+                  {s.workTypes.length === 0 && <p>⚠️ {s.t("profile.needWork")}</p>}
+                  {s.districts.length === 0 && <p>⚠️ {s.t("profile.needPlace")}</p>}
+                </div>
+              )}
             </>
           )}
 

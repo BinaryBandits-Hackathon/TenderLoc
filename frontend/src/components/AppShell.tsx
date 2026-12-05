@@ -187,9 +187,9 @@ export function Brand() {
 export function Logo({ size = 36 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden>
-      <rect width="48" height="48" rx="12" fill="#1c3faa" />
+      <rect width="48" height="48" rx="12" fill="#006a4e" />
       <path d="M15 12h14l6 6v18a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#fff" />
-      <path d="M29 12v6h6" fill="#c9d4f6" />
+      <path d="M29 12v6h6" fill="#bfe0d4" />
       <path d="M18.5 27.5l4 4 8-9" fill="none" stroke="#138a4f" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );

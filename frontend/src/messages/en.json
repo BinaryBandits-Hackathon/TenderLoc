@@ -157,7 +157,9 @@
     "no": "No",
     "edit": "Your work profile",
     "searchDistrict": "Search district (e.g. Sylhet)",
-    "allDistricts": "All 64 districts. Pick every district where you work."
+    "allDistricts": "All 64 districts. Pick every district where you work.",
+    "needWork": "Choose at least one kind of work above.",
+    "needPlace": "Add at least one place (press Add this place)."
   },
   "read": {
     "title": "Check a tender",
@@ -332,5 +334,16 @@
     "added": "Tender added",
     "next": "Next: buy the tender document on e-GP and upload its Data Sheet.",
     "why": "e-GP does not show limited tenders (LTM) publicly. Only enlisted contractors see them, so you add them yourself."
+  },
+  "place": {
+    "division": "Division",
+    "district": "District",
+    "upazila": "Upazila (optional)",
+    "chooseDivision": "Choose division",
+    "chooseDistrict": "Choose district",
+    "allUpazilas": "All upazilas",
+    "add": "Add this place",
+    "remove": "Remove",
+    "note": "8 divisions, 64 districts, 495 upazilas. Add every place where you work."
   }
 }

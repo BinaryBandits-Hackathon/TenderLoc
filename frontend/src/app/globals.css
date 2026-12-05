@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f4f6fb;
+  --bg: #f5faf7;
   --surface: #ffffff;
-  --ink: #0f1b33;
-  --muted: #5b6780;
-  --line: #e2e7f0;
-  --brand: #1c3faa;
-  --brand-soft: #e8edfb;
+  --ink: #10241b;
+  --muted: #56685f;
+  --line: #dce8e1;
+  --brand: #006a4e;
+  --brand-soft: #e3f1ec;
   --ok: #138a4f;
   --ok-soft: #e6f5ed;
   --warn: #b26a00;
