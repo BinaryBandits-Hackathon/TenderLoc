@@ -13,8 +13,8 @@ Built for **Aethermind 2026 · National Innovation Challenge** (BRAC University 
 | | |
 |---|---|
 | Live mockup | **https://tender.vantaloc.com** |
-| Pitch deck (PDF) | _[Drive link]_ |
-| Video (≤ 3 min) | _[YouTube link]_ |
+| Pitch deck (PDF) | **https://drive.google.com/file/d/1ACPlZFbMhqbs1CO0uvrHp9LzeUEvbiiD/view?usp=sharing** |
+| Video (≤ 3 min) | **https://youtu.be/aecqMIYBCAw** |
 
 ---
 
