@@ -2,19 +2,10 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import {
-  ArrowLeft,
-  Building2,
-  CalendarClock,
-  Check as CheckIcon,
-  ChevronDown,
-  Loader2,
-  Package,
-  ShieldCheck,
-  Upload,
-} from "lucide-react";
+import { ArrowLeft, Building2, CalendarClock, Check as CheckIcon, Loader2, Package, ShieldCheck, Upload } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { Card, StatusIcon, StatusPill, useDate } from "@/components/ui";
+import { Speak } from "@/components/Speak";
+import { Card, StatusIcon, useDate } from "@/components/ui";
 import { checks as demoChecks, tenders, type Check, type Status } from "@/data/mock";
 import { taka, useSettings, type Bi } from "@/lib/settings";
 
@@ -32,11 +23,18 @@ const otherOutcome: Record<string, { verdict: "ready" | "no"; text: Bi }> = {
   "SYN-2026-0163": {
     verdict: "no",
     text: {
-      bn: "দরকার: গত ৫ বছরে ≥ ১টি বহুতল ভবন নির্মাণের অভিজ্ঞতা (৳১.৫ কোটি+)। আপনার এমন কোনো সনদ নেই।",
-      en: "Needed: ≥ 1 multi-storey building job in the last 5 years (Tk 1.5 crore+). You have no such certificate.",
+      bn: "দরকার: গত ৫ বছরে ≥ ১টি বহুতল ভবন নির্মাণের অভিজ্ঞতা। আপনার প্রোফাইলে ভবনের কাজ নেই।",
+      en: "Needed: ≥ 1 multi-storey building job in the last 5 years. Your profile has no building work.",
     },
   },
 };
+
+const GROUPS: { status: Status; key: string }[] = [
+  { status: "fail", key: "check.gFail" },
+  { status: "missing", key: "check.gMissing" },
+  { status: "warn", key: "check.gWarn" },
+  { status: "ok", key: "check.gOk" },
+];
 
 export function TenderCheck({ id }: { id: string }) {
   const { t, pick, num, mode, interested, dismissed, resolved, tds, setFlow } = useSettings();
@@ -51,13 +49,18 @@ export function TenderCheck({ id }: { id: string }) {
 
   // After a fix is uploaded and re-checked, that check counts as OK (demo).
   const effective = demoChecks.map((c) => ({ ...c, status: (resolved.includes(c.id) ? "ok" : c.status) as Status }));
-  const fails = effective.filter((c) => c.status === "fail");
-  const warns = effective.filter((c) => c.status === "warn");
-  const oks = effective.filter((c) => c.status === "ok");
-  const ready = isDemo ? fails.length + warns.length === 0 : other.verdict === "ready";
+  const open = effective.filter((c) => c.status !== "ok");
+  const fails = effective.filter((c) => c.status === "fail").length;
+  const missing = effective.filter((c) => c.status === "missing").length;
+  const warns = effective.filter((c) => c.status === "warn").length;
+  const oks = effective.filter((c) => c.status === "ok").length;
+  const ready = isDemo ? open.length === 0 : other.verdict === "ready";
+  const fixList = [...open].sort((a, b) => (a.due ?? "").localeCompare(b.due ?? ""));
 
   // Index of the current step (0 Matched is always done; 5 = everything done).
   const stage = !isInterested ? 1 : !hasTds ? 2 : ready ? 5 : 3;
+
+  const fixOne = (cid: number) => setFlow({ resolved: [...resolved.filter((x) => x !== cid), cid] });
 
   return (
     <AppShell>
@@ -78,7 +81,7 @@ export function TenderCheck({ id }: { id: string }) {
           </span>
           {mode === "advanced" && (
             <span>
-              {t("tenders.security")}: <b className="text-ink">৳{num(taka(tender.security))}</b> · ID{" "}
+              {t("tenders.security")}: <b className="text-ink">৳{num(taka(tender.security))}</b> · {tender.std} ·{" "}
               <span className="font-mono">{tender.id}</span>
             </span>
           )}
@@ -86,16 +89,13 @@ export function TenderCheck({ id }: { id: string }) {
       </Card>
 
       {!isInterested ? (
-        /* Step 1 → 2: ask first */
         <Card className="mt-4">
           <p className="text-lg font-semibold">{t("alerts.question")}</p>
           <p className="mt-1 text-[15px] text-muted">{t("flow.notInterestedYet")}</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() =>
-                setFlow({ interested: [...interested, id], dismissed: dismissed.filter((x) => x !== id) })
-              }
+              onClick={() => setFlow({ interested: [...interested, id], dismissed: dismissed.filter((x) => x !== id) })}
               className="min-h-12 rounded-xl bg-brand font-bold text-white"
             >
               {t("alerts.yes")}
@@ -110,7 +110,6 @@ export function TenderCheck({ id }: { id: string }) {
           </div>
         </Card>
       ) : !hasTds ? (
-        /* Step 3: the Data Sheet has the real requirements */
         <div className="mt-4 rounded-3xl border-2 border-dashed border-brand/40 bg-brand-soft p-5">
           <p className="text-lg font-bold text-brand">{t("flow.needTds")}</p>
           <p className="mt-1 text-[15px]">{t("flow.needTdsHelp")}</p>
@@ -123,47 +122,52 @@ export function TenderCheck({ id }: { id: string }) {
         </div>
       ) : isDemo ? (
         <>
-          {/* Verdict */}
+          {/* C: verdict */}
           {ready ? (
             <ReadyCard />
           ) : (
             <div className="mt-4 rounded-3xl bg-bad-soft p-5">
               <p className="text-sm font-semibold text-bad">{t("check.result")}</p>
               <p className="mt-1 text-2xl font-bold leading-tight text-ink">{t("check.verdictFix")}</p>
-              <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                <Count n={fails.length} label={t("check.fails")} cls="text-bad" num={num} />
-                <Count n={warns.length} label={t("check.warns")} cls="text-warn" num={num} />
-                <Count n={oks.length} label={t("check.oks")} cls="text-ok" num={num} />
+              <div className="mt-4 grid grid-cols-4 gap-2 text-center">
+                <Count n={fails} label={t("status.fail")} icon="❌" num={num} />
+                <Count n={missing} label={t("status.missing")} icon="⬜" num={num} />
+                <Count n={warns} label={t("status.warn")} icon="⚠️" num={num} />
+                <Count n={oks} label={t("status.ok")} icon="✅" num={num} />
               </div>
+              <Speak className="mt-3" text={`${t("check.verdictFix")}. ${fixList.map((c) => pick(c.action ?? c.simple)).join(". ")}`} />
             </div>
           )}
 
-          {/* Fix list with upload → re-check */}
-          {!ready && (
+          {/* D: fix-list ordered by deadline, one action per line */}
+          {fixList.length > 0 && (
             <>
-              <h2 className="mb-2 mt-6 text-lg font-semibold">{t("check.fixList")}</h2>
-              <div className="grid gap-3">
-                {[...fails, ...warns].map((c) => (
-                  <CheckRow
-                    key={c.id}
-                    c={c}
-                    showFix
-                    onFixed={() => setFlow({ resolved: [...resolved.filter((x) => x !== c.id), c.id] })}
-                  />
+              <h2 className="mb-2 mt-6 text-lg font-semibold">{t("check.fixTitle")}</h2>
+              <ol className="grid gap-2">
+                {fixList.map((c, i) => (
+                  <FixLine key={c.id} c={c} n={i + 1} onFixed={() => fixOne(c.id)} />
                 ))}
-              </div>
+              </ol>
             </>
           )}
 
-          {/* Passed checks */}
-          <h2 className="mb-2 mt-6 text-lg font-semibold">
-            {t("check.allChecks")} · ✅ {num(oks.length)}
-          </h2>
-          <div className="grid gap-3">
-            {oks.map((c) => (
-              <CheckRow key={c.id} c={c} fixedNow={resolved.includes(c.id)} />
-            ))}
-          </div>
+          {/* C: grouped results */}
+          {GROUPS.map((g) => {
+            const items = effective.filter((c) => c.status === g.status);
+            if (!items.length) return null;
+            return (
+              <section key={g.status}>
+                <h2 className="mb-2 mt-6 text-lg font-semibold">
+                  {t(g.key)} · {num(items.length)}
+                </h2>
+                <div className="grid gap-2.5">
+                  {items.map((c) => (
+                    <ResultRow key={c.id} c={c} fixedNow={resolved.includes(c.id)} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
 
           <PackButton id={id} />
         </>
@@ -227,103 +231,88 @@ function ReadyCard() {
   );
 }
 
-function Count({ n, label, cls, num }: { n: number; label: string; cls: string; num: (n: number) => string }) {
+function Count({ n, label, icon, num }: { n: number; label: string; icon: string; num: (n: number) => string }) {
   return (
-    <div className="rounded-2xl bg-surface px-2 py-3">
-      <p className={`text-3xl font-bold leading-none ${cls}`}>{num(n)}</p>
-      <p className="mt-1 text-xs font-semibold text-muted">{label}</p>
+    <div className="rounded-2xl bg-surface px-1 py-3">
+      <p className="text-2xl font-bold leading-none">{num(n)}</p>
+      <p className="mt-1 text-[11px] font-semibold text-muted">
+        {icon} {label}
+      </p>
     </div>
   );
 }
 
-function CheckRow({
-  c,
-  showFix,
-  onFixed,
-  fixedNow,
-}: {
-  c: Check;
-  showFix?: boolean;
-  onFixed?: () => void;
-  fixedNow?: boolean;
-}) {
-  const { t, pick, num, mode } = useSettings();
-  const [open, setOpen] = useState(false);
+/** D: one fix action per line, with the date to finish it by, and an upload → re-check button. */
+function FixLine({ c, n, onFixed }: { c: Check; n: number; onFixed: () => void }) {
+  const { t, pick, num } = useSettings();
+  const fmt = useDate();
   const [checking, setChecking] = useState(false);
   const file = useRef<HTMLInputElement>(null);
-  const detailed = mode === "advanced" || open;
-
   return (
-    <Card>
+    <li className="rounded-2xl border border-line bg-surface p-3.5">
       <div className="flex items-start gap-3">
-        <StatusIcon status={c.status} />
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand">
+          {num(n)}
+        </span>
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[17px] font-semibold leading-snug">{pick(c.name)}</p>
-            {mode === "advanced" && <StatusPill status={c.status} />}
-          </div>
-          <p className="mt-1 text-[15px]">{fixedNow ? `✓ ${t("fixflow.uploaded")}` : pick(c.simple)}</p>
-
-          {showFix && c.fix && (
-            <p className="mt-3 rounded-xl bg-bg px-3 py-2.5 text-[15px] font-medium">👉 {pick(c.fix)}</p>
+          <p className="text-[16px] font-semibold leading-snug">{pick(c.action ?? c.simple)}</p>
+          {c.due && (
+            <p className="mt-0.5 text-sm font-semibold text-bad">
+              ⏰ {fmt(c.due)} {t("check.by")}
+            </p>
           )}
+          <button
+            type="button"
+            disabled={checking}
+            onClick={() => file.current?.click()}
+            className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 font-semibold text-white disabled:opacity-60"
+          >
+            {checking ? (
+              <>
+                <Loader2 size={18} className="animate-spin motion-reduce:animate-none" /> {t("fixflow.recheck")}
+              </>
+            ) : (
+              <>
+                <Upload size={18} /> {t("fixflow.upload")}
+              </>
+            )}
+          </button>
+          <input
+            ref={file}
+            type="file"
+            accept="image/*,application/pdf"
+            capture="environment"
+            className="hidden"
+            onChange={(e) => {
+              if (!e.target.files?.length) return;
+              setChecking(true);
+              setTimeout(() => {
+                setChecking(false);
+                onFixed();
+              }, 1300); // demo: pretend to read and re-check the new paper
+            }}
+          />
+        </div>
+      </div>
+    </li>
+  );
+}
 
-          {showFix && onFixed && (
-            <>
-              <button
-                type="button"
-                disabled={checking}
-                onClick={() => file.current?.click()}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 font-semibold text-white disabled:opacity-60"
-              >
-                {checking ? (
-                  <>
-                    <Loader2 size={18} className="animate-spin motion-reduce:animate-none" /> {t("fixflow.recheck")}
-                  </>
-                ) : (
-                  <>
-                    <Upload size={18} /> {t("fixflow.upload")}
-                  </>
-                )}
-              </button>
-              <input
-                ref={file}
-                type="file"
-                accept="image/*,application/pdf"
-                capture="environment"
-                className="hidden"
-                onChange={(e) => {
-                  if (!e.target.files?.length) return;
-                  setChecking(true);
-                  setTimeout(() => {
-                    setChecking(false);
-                    onFixed();
-                  }, 1300); // demo: pretend to read and re-check the new paper
-                }}
-              />
-            </>
-          )}
-
-          {detailed && (
-            <dl className="mt-3 grid gap-1.5 border-t border-line pt-3 text-sm">
-              <Row k={t("check.required")} v={pick(c.required)} />
-              <Row k={t("check.yours")} v={pick(c.yours)} />
-              <Row k={t("check.evidence")} v={pick(c.evidence)} />
-              <Row k={`${t("check.clause")} · ${t("check.page")}`} v={`${c.clause} · ${num(c.page)}`} />
-            </dl>
-          )}
-
-          {mode === "basic" && (
-            <button
-              type="button"
-              onClick={() => setOpen(!open)}
-              className="mt-2 flex min-h-10 items-center gap-1 text-sm font-semibold text-brand"
-              aria-expanded={open}
-            >
-              {open ? t("check.hideDetails") : t("check.showDetails")}
-              <ChevronDown size={16} className={`transition ${open ? "rotate-180" : ""}`} />
-            </button>
-          )}
+/** C: requirement · what we found · clause, always visible. */
+function ResultRow({ c, fixedNow }: { c: Check; fixedNow?: boolean }) {
+  const { t, pick, num, mode } = useSettings();
+  return (
+    <Card className="py-3">
+      <div className="flex items-start gap-3">
+        <StatusIcon status={c.status} size={20} />
+        <div className="min-w-0 flex-1">
+          <p className="text-[16px] font-semibold leading-snug">{pick(c.name)}</p>
+          <p className="text-[15px]">{fixedNow ? `✓ ${t("fixflow.uploaded")}` : pick(c.simple)}</p>
+          <dl className="mt-2 grid gap-1 text-sm">
+            <Row k={t("check.required")} v={pick(c.required)} />
+            <Row k={t("check.found")} v={pick(c.yours)} />
+            <Row k={t("check.clause")} v={mode === "advanced" ? `${c.clause} · ${t("check.page")} ${num(c.page)}` : c.clause} />
+          </dl>
         </div>
       </div>
     </Card>
@@ -332,7 +321,7 @@ function CheckRow({
 
 function Row({ k, v }: { k: string; v: string }) {
   return (
-    <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-2">
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-2">
       <dt className="text-muted">{k}</dt>
       <dd className="font-medium">{v}</dd>
     </div>

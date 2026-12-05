@@ -119,16 +119,22 @@ export default function ReadTender() {
           <div className="mt-4 grid gap-2.5">
             {requirements.map((r, i) => (
               <Card key={i} className="py-3">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-[15px] font-semibold text-muted">{pick(r.name)}</p>
-                  <span className="whitespace-nowrap rounded-full bg-bg px-2.5 py-0.5 text-xs font-semibold text-muted">
-                    {r.clause} · {t("check.page")} {num(r.page)}
-                  </span>
-                </div>
-                <p className="mt-1 text-[17px] font-semibold leading-snug">{pick(r.value)}</p>
-                {mode === "advanced" && (
-                  <p className={`mt-1 text-xs font-semibold ${r.confidence < 0.92 ? "text-warn" : "text-ok"}`}>
-                    {t("docs.confidence")}: {num(Math.round(r.confidence * 100))}%
+                {mode === "advanced" ? (
+                  <>
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-[15px] font-semibold text-muted">{pick(r.name)}</p>
+                      <span className="whitespace-nowrap rounded-full bg-bg px-2.5 py-0.5 text-xs font-semibold text-muted">
+                        {r.clause} · {t("check.page")} {num(r.page)}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[17px] font-semibold leading-snug">{pick(r.value)}</p>
+                    <p className={`mt-1 text-xs font-semibold ${r.confidence < 0.92 ? "text-warn" : "text-ok"}`}>
+                      {t("docs.confidence")}: {num(Math.round(r.confidence * 100))}%
+                    </p>
+                  </>
+                ) : (
+                  <p className="flex items-start gap-2 text-[17px] font-semibold leading-snug">
+                    <span aria-hidden>📌</span> {pick(r.plain)}
                   </p>
                 )}
               </Card>

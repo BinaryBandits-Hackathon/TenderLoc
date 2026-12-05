@@ -118,7 +118,7 @@ export function SectionForm({ id }: { id: string }) {
         onClick={save}
         className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-ok text-lg font-bold text-white"
       >
-        <Check size={22} /> {t("tprofile.save")}
+        <Check size={22} /> {phase === "read" ? t("docs.allOk") : t("tprofile.save")}
       </button>
     </AppShell>
   );

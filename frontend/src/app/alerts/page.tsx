@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BadgeCheck, Building2, CalendarClock, Info } from "lucide-react";
+import { BadgeCheck, Building2, CalendarClock, Info, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Card, PageTitle, useDate } from "@/components/ui";
 import { alerts, tenders } from "@/data/mock";
@@ -11,27 +11,36 @@ export default function Alerts() {
   const { t, pick, profileStatus, interested, dismissed, setFlow } = useSettings();
   const fmt = useDate();
 
-  if (profileStatus !== "verified") {
-    return (
-      <AppShell>
-        <PageTitle title={t("alerts.title")} />
-        <Card className="p-6 text-center">
-          <BadgeCheck size={44} className="mx-auto text-muted" />
-          <p className="mt-3 text-lg font-semibold">{t("alerts.lockedTitle")}</p>
-          <Link
-            href="/profile/"
-            className="mt-4 inline-flex min-h-12 items-center rounded-2xl bg-brand px-5 font-bold text-white"
-          >
-            {t("alerts.lockedAction")}
-          </Link>
-        </Card>
-      </AppShell>
-    );
-  }
-
   return (
     <AppShell>
       <PageTitle title={t("alerts.title")} subtitle={t("alerts.subtitle")} />
+
+      {/* Mock Android push notification */}
+      <div className="mb-4 rounded-2xl bg-[#202124] p-3.5 text-white shadow-lg" aria-label={t("alerts.pushLabel")}>
+        <div className="flex items-center gap-2 text-xs text-white/70">
+          <span className="flex h-5 w-5 items-center justify-center rounded-md bg-brand text-[10px] font-bold">T</span>
+          {t("app.name")} · {t("alerts.now")}
+        </div>
+        <p className="mt-1.5 text-[15px] font-semibold">{t("alerts.pushTitle")}</p>
+        <p className="text-sm text-white/85">{t("alerts.pushBody")}</p>
+      </div>
+
+      {profileStatus !== "verified" && (
+        <Link
+          href="/profile/"
+          className="mb-4 flex items-center gap-3 rounded-2xl border-2 border-warn/40 bg-warn-soft p-3.5 text-[15px] font-semibold text-warn"
+        >
+          <BadgeCheck size={22} className="shrink-0" /> {t("alerts.lockedTitle")} →
+        </Link>
+      )}
+
+      <Link
+        href="/alerts/add/"
+        className="mb-4 flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-brand/40 bg-brand-soft text-lg font-bold text-brand"
+      >
+        <Plus size={20} /> {t("addTender.button")}
+      </Link>
+
       <div className="grid gap-3">
         {alerts.map((a) => {
           const tender = tenders.find((x) => x.id === a.tenderId)!;

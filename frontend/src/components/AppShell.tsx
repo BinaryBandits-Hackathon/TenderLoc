@@ -102,7 +102,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <main className="rise flex-1 px-4 pb-28 pt-4 md:px-0 md:pb-10">
           {/* Round 1 rule: this is a frontend-only mockup on sample data */}
-          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn md:hidden">
+          <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn">
             🧪 {t("app.mockTag")}
           </p>
           {children}

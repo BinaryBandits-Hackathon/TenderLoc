@@ -40,8 +40,8 @@ const DEFAULTS: Stored = {
   mode: "basic",
   firm: "",
   onboarded: false,
-  workTypes: ["road-bc", "road-hbb"],
-  districts: ["pabna", "naogaon"],
+  workTypes: [],
+  districts: [], // never preselect a district
   enlisted: true,
   methods: ["e-PW2A", "e-PW2B"],
   profileStatus: "none",

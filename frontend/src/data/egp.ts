@@ -206,7 +206,7 @@ export const sections: Section[] = [
       { id: "ownership", label: { bn: "মালিকানার ধরন", en: "Type of ownership" }, type: "select", example: { bn: "একক মালিকানা", en: "Proprietorship" }, options: [{ bn: "একক মালিকানা", en: "Proprietorship" }, { bn: "অংশীদারি", en: "Partnership" }, { bn: "লিমিটেড কোম্পানি", en: "Limited company" }] },
       { id: "owner", label: { bn: "মালিকের নাম", en: "Owner's name" }, type: "text", example: { bn: "মোঃ উদাহরণ মিয়া", en: "Md. Udahoron Mia" } },
       { id: "nid", label: { bn: "জাতীয় পরিচয়পত্র নম্বর", en: "National ID number" }, type: "text", example: { bn: "•••• •••• ••১২", en: "•••• •••• ••12" }, sensitive: true, hint: { bn: "শুধু শেষ ২টি অঙ্ক দেখানো হয়", en: "Only the last 2 digits are shown" } },
-      { id: "address", label: { bn: "ব্যবসার ঠিকানা", en: "Business address" }, type: "text", example: { bn: "নমুনা মোড়, নওগাঁ", en: "Sample More, Naogaon" } },
+      { id: "address", label: { bn: "ব্যবসার ঠিকানা", en: "Business address" }, type: "text", example: { bn: "নমুনা সড়ক, কক্সবাজার", en: "Sample Road, Cox's Bazar" } },
     ],
   },
   {
@@ -217,10 +217,10 @@ export const sections: Section[] = [
     why: { bn: "জমার শেষ তারিখে লাইসেন্স বৈধ থাকতে হবে।", en: "The licence must be valid on the submission deadline." },
     usedIn: "ITT 20(h) / 5.13",
     fields: [
-      { id: "issuer", label: { bn: "ইস্যুকারী কর্তৃপক্ষ", en: "Issuing authority" }, type: "select", example: { bn: "নওগাঁ পৌরসভা", en: "Naogaon Municipality" }, options: [{ bn: "পৌরসভা", en: "Municipality" }, { bn: "সিটি কর্পোরেশন", en: "City corporation" }, { bn: "ইউনিয়ন পরিষদ", en: "Union parishad" }] },
-      { id: "no", label: { bn: "লাইসেন্স নং", en: "Licence no." }, type: "text", example: { bn: "০০৪১২", en: "00412" } },
-      { id: "licId", label: { bn: "লাইসেন্স আইডি", en: "Licence ID" }, type: "text", example: { bn: "০৩-০০৮-০০৪১২", en: "03-008-00412" }, hint: { bn: "শেষে লাইসেন্স নং থাকে", en: "Ends with the licence number" } },
-      { id: "bizType", label: { bn: "ব্যবসার ধরন", en: "Business type" }, type: "text", example: { bn: "প্রথম শ্রেণির ঠিকাদার", en: "First-class contractor" } },
+      { id: "issuer", label: { bn: "ইস্যুকারী কর্তৃপক্ষ", en: "Issuing authority" }, type: "select", example: { bn: "কক্সবাজার পৌরসভা", en: "Cox's Bazar Municipality" }, options: [{ bn: "পৌরসভা", en: "Municipality" }, { bn: "সিটি কর্পোরেশন", en: "City corporation" }, { bn: "ইউনিয়ন পরিষদ", en: "Union parishad" }] },
+      { id: "no", label: { bn: "লাইসেন্স নং", en: "Licence no." }, type: "text", example: { bn: "০৭৯৩১", en: "07931" } },
+      { id: "licId", label: { bn: "লাইসেন্স আইডি", en: "Licence ID" }, type: "text", example: { bn: "০৫-০১২-০৭৯৩১", en: "05-012-07931" }, hint: { bn: "শেষে লাইসেন্স নং থাকে", en: "Ends with the licence number" } },
+      { id: "bizType", label: { bn: "ব্যবসার ধরন", en: "Business type" }, type: "text", example: { bn: "দ্বিতীয় শ্রেণির ঠিকাদার", en: "Second-class contractor" } },
       { id: "fy", label: { bn: "নবায়নের অর্থবছর", en: "Renewal financial year" }, type: "text", example: { bn: "২০২৬-২০২৭", en: "2026-2027" } },
       { id: "validTo", label: { bn: "মেয়াদ (যে তারিখ পর্যন্ত বলবৎ)", en: "Valid until" }, type: "date", example: { bn: "৩০ জুন ২০২৭", en: "30 June 2027" } },
     ],
@@ -233,9 +233,9 @@ export const sections: Section[] = [
     why: { bn: "সীমিত দরপত্রে (LTM) আর যেখানে ‘এলজিইডি তালিকাভুক্ত’ চাওয়া হয়, সেখানে লাগে।", en: "Needed for limited tendering (LTM) and wherever 'LGED enlisted' is required." },
     usedIn: "ITT 5.13, e-PW2B",
     fields: [
-      { id: "book", label: { bn: "বই নং", en: "Book no." }, type: "text", example: { bn: "২৫/০০০০০", en: "25/00000" } },
-      { id: "district", label: { bn: "তালিকাভুক্তির জেলা", en: "District of enlistment" }, type: "text", example: { bn: "নওগাঁ", en: "Naogaon" } },
-      { id: "since", label: { bn: "তালিকাভুক্তির তারিখ", en: "Date of enlistment" }, type: "date", example: { bn: "১২ জানুয়ারি ২০১৯", en: "12 January 2019" } },
+      { id: "book", label: { bn: "বই নং", en: "Book no." }, type: "text", example: { bn: "৪১/০০০০০", en: "41/00000" } },
+      { id: "district", label: { bn: "তালিকাভুক্তির জেলা", en: "District of enlistment" }, type: "text", example: { bn: "কক্সবাজার", en: "Cox's Bazar" } },
+      { id: "since", label: { bn: "তালিকাভুক্তির তারিখ", en: "Date of enlistment" }, type: "date", example: { bn: "৩ মার্চ ২০২০", en: "3 March 2020" } },
       { id: "renewTo", label: { bn: "সর্বশেষ নবায়ন: মেয়াদ", en: "Latest renewal: valid until" }, type: "date", example: { bn: "৩০ জুন ২০২৭", en: "30 June 2027" }, hand: true },
       { id: "challan", label: { bn: "নবায়ন ফি: ব্যাংক ও চালান নং", en: "Renewal fee: bank and challan no." }, type: "text", example: { bn: "নমুনা ব্যাংক, চালান ০০০০", en: "Sample Bank, challan 0000" }, hand: true },
     ],
@@ -248,9 +248,9 @@ export const sections: Section[] = [
     why: { bn: "ডেটা শিটে যে করবর্ষ চাওয়া হয়, সেই বছরের রিটার্ন জমার প্রমাণ লাগে।", en: "Proof of filing for the assessment year named in the Data Sheet." },
     usedIn: "ITT 23.1(f)",
     fields: [
-      { id: "tin", label: { bn: "টিআইএন", en: "TIN" }, type: "text", example: { bn: "•••••••••৭৯৫", en: "•••••••••795" }, sensitive: true },
-      { id: "ay", label: { bn: "করবর্ষ", en: "Assessment year" }, type: "text", example: { bn: "২০২৬-২০২৭", en: "2026-2027" } },
-      { id: "circle", label: { bn: "কর সার্কেল ও অঞ্চল", en: "Tax circle and zone" }, type: "text", example: { bn: "সার্কেল-০০০, অঞ্চল-রাজশাহী", en: "Circle-000, Zone-Rajshahi" } },
+      { id: "tin", label: { bn: "টিআইএন", en: "TIN" }, type: "text", example: { bn: "•••••••••৩০৮", en: "•••••••••308" }, sensitive: true },
+      { id: "ay", label: { bn: "করবর্ষ", en: "Assessment year" }, type: "text", example: { bn: "২০২৪-২০২৫", en: "2024-2025" } },
+      { id: "circle", label: { bn: "কর সার্কেল ও অঞ্চল", en: "Tax circle and zone" }, type: "text", example: { bn: "সার্কেল-০০০, অঞ্চল-চট্টগ্রাম", en: "Circle-000, Zone-Chattogram" } },
     ],
   },
   {
@@ -264,7 +264,7 @@ export const sections: Section[] = [
       { id: "bin", label: { bn: "বিআইএন", en: "BIN" }, type: "text", example: { bn: "০০০০০০০০০-০০০০", en: "000000000-0000" } },
       { id: "entity", label: { bn: "প্রতিষ্ঠানের নাম", en: "Name of the entity" }, type: "text", example: { bn: "M/S EXAMPLE TRADERS", en: "M/S EXAMPLE TRADERS" } },
       { id: "activity", label: { bn: "প্রধান অর্থনৈতিক কার্যক্রম", en: "Major economic activity" }, type: "text", example: { bn: "নির্মাণ প্রতিষ্ঠান", en: "Construction firm" } },
-      { id: "effective", label: { bn: "কার্যকর তারিখ", en: "Effective date" }, type: "date", example: { bn: "০২ সেপ্টেম্বর ২০১৯", en: "02 September 2019" } },
+      { id: "effective", label: { bn: "কার্যকর তারিখ", en: "Effective date" }, type: "date", example: { bn: "১৭ ফেব্রুয়ারি ২০২১", en: "17 February 2021" } },
     ],
   },
   {
@@ -276,7 +276,7 @@ export const sections: Section[] = [
     usedIn: "e-GP registration",
     fields: [
       { id: "email", label: { bn: "ই-জিপি লগ-ইন ইমেইল", en: "e-GP login email" }, type: "text", example: { bn: "example@mail.com", en: "example@mail.com" } },
-      { id: "regTo", label: { bn: "নিবন্ধনের মেয়াদ", en: "Registration valid until" }, type: "date", example: { bn: "১৫ মার্চ ২০২৭", en: "15 March 2027" } },
+      { id: "regTo", label: { bn: "নিবন্ধনের মেয়াদ", en: "Registration valid until" }, type: "date", example: { bn: "২০ এপ্রিল ২০২৭", en: "20 April 2027" } },
       { id: "bank", label: { bn: "ই-জিপি সদস্য ব্যাংক (জামানতের জন্য)", en: "e-GP member bank (for tender security)" }, type: "text", example: { bn: "নমুনা ব্যাংক পিএলসি", en: "Sample Bank PLC" } },
     ],
   },
@@ -284,14 +284,14 @@ export const sections: Section[] = [
     id: "finance",
     icon: "🏦",
     title: { bn: "আর্থিক সামর্থ্য (তরল সম্পদ)", en: "Financial capacity (liquid assets)" },
-    paper: { bn: "ব্যাংকের ক্রেডিট লাইন চিঠি (ফর্ম PW3-7) বা ঋণ মঞ্জুরিপত্র", en: "Bank credit line letter (Form PW3-7) or credit sanction letter" },
+    paper: { bn: "ব্যাংকের ক্রেডিট লাইন চিঠি বা ঋণ মঞ্জুরিপত্র", en: "Bank credit line letter or credit sanction letter" },
     why: { bn: "পূর্ত কাজে সাধারণ ব্যাংক স্টেটমেন্ট তরল সম্পদ হিসেবে গণ্য হয় না।", en: "For works, a plain bank statement does not count as liquid assets." },
     usedIn: "ITT 14.1(b)",
     fields: [
-      { id: "kind", label: { bn: "প্রমাণের ধরন", en: "Type of proof" }, type: "select", example: { bn: "ক্রেডিট লাইন চিঠি (PW3-7)", en: "Credit line letter (PW3-7)" }, options: [{ bn: "ক্রেডিট লাইন চিঠি (PW3-7)", en: "Credit line letter (PW3-7)" }, { bn: "ঋণ মঞ্জুরিপত্র + ঋণ হিসাবের স্টেটমেন্ট", en: "Credit sanction letter + credit account statement" }, { bn: "অডিট রিপোর্টে চলতি মূলধন", en: "Working capital in audit report" }] },
+      { id: "kind", label: { bn: "প্রমাণের ধরন", en: "Type of proof" }, type: "select", example: { bn: "ব্যাংকের ক্রেডিট লাইন চিঠি", en: "Bank credit line letter" }, options: [{ bn: "ব্যাংকের ক্রেডিট লাইন চিঠি", en: "Bank credit line letter" }, { bn: "ঋণ মঞ্জুরিপত্র + ঋণ হিসাবের স্টেটমেন্ট", en: "Credit sanction letter + credit account statement" }, { bn: "অডিট রিপোর্টে চলতি মূলধন", en: "Working capital in audit report" }] },
       { id: "bank", label: { bn: "তফসিলি ব্যাংক", en: "Scheduled bank" }, type: "text", example: { bn: "নমুনা ব্যাংক পিএলসি", en: "Sample Bank PLC" } },
-      { id: "amount", label: { bn: "পরিমাণ", en: "Amount" }, type: "money", example: { bn: "৳৩৫,০০,০০০", en: "Tk 35,00,000" } },
-      { id: "issued", label: { bn: "ইস্যুর তারিখ", en: "Issue date" }, type: "date", example: { bn: "১৮ নভেম্বর ২০২৬", en: "18 November 2026" }, hint: { bn: "জমার মূল শেষ তারিখের ২৮ দিনের বেশি পুরোনো হলে চলবে না", en: "Must not be older than 28 days before the original deadline" } },
+      { id: "amount", label: { bn: "পরিমাণ", en: "Amount" }, type: "money", example: { bn: "৳২৬,০০,০০০", en: "Tk 26,00,000" } },
+      { id: "issued", label: { bn: "ইস্যুর তারিখ", en: "Issue date" }, type: "date", example: { bn: "২ ডিসেম্বর ২০২৬", en: "2 December 2026" }, hint: { bn: "জমার মূল শেষ তারিখের ২৮ দিনের বেশি পুরোনো হলে চলবে না", en: "Must not be older than 28 days before the original deadline" } },
     ],
   },
   {
@@ -304,7 +304,7 @@ export const sections: Section[] = [
     fields: [
       { id: "fy", label: { bn: "অর্থবছর", en: "Financial year" }, type: "text", example: { bn: "২০২৫-২০২৬", en: "2025-2026" } },
       { id: "auditor", label: { bn: "অডিট ফার্ম", en: "Audit firm" }, type: "text", example: { bn: "নমুনা অ্যান্ড কোং, চার্টার্ড অ্যাকাউন্ট্যান্টস", en: "Sample & Co., Chartered Accountants" } },
-      { id: "wc", label: { bn: "চলতি মূলধন", en: "Working capital" }, type: "money", example: { bn: "৳১২,০০,০০০", en: "Tk 12,00,000" } },
+      { id: "wc", label: { bn: "চলতি মূলধন", en: "Working capital" }, type: "money", example: { bn: "৳৯,৫০,০০০", en: "Tk 9,50,000" } },
     ],
   },
   {
@@ -318,11 +318,11 @@ export const sections: Section[] = [
     fields: [
       { id: "office", label: { bn: "ইস্যুকারী অফিস", en: "Issuing office" }, type: "text", example: { bn: "নির্বাহী প্রকৌশলী, নমুনা বিভাগ", en: "Executive Engineer, Sample Division" } },
       { id: "tenderId", label: { bn: "টেন্ডার আইডি / চুক্তি নং", en: "Tender ID / contract no." }, type: "text", example: { bn: "০০০০০০০", en: "0000000" } },
-      { id: "works", label: { bn: "কাজের নাম", en: "Name of works" }, type: "text", example: { bn: "নমুনা সড়কে বিটুমিনাস কার্পেটিং", en: "Bituminous carpeting of Sample Road" } },
-      { id: "line", label: { bn: "কাজের ধরন", en: "Work type" }, type: "select", example: { bn: "রাস্তা: বিটুমিনাস কার্পেটিং", en: "Road: bituminous carpeting" } },
-      { id: "value", label: { bn: "মূল চুক্তিমূল্য", en: "Original contract value" }, type: "money", example: { bn: "৳৬২,৪০,০০০", en: "Tk 62,40,000" } },
-      { id: "paid", label: { bn: "চূড়ান্ত পরিশোধ", en: "Final amount paid" }, type: "money", example: { bn: "৳৬২,৪০,০০০", en: "Tk 62,40,000" } },
-      { id: "done", label: { bn: "সমাপ্তির তারিখ", en: "Completion date" }, type: "date", example: { bn: "১৪ মার্চ ২০২৪", en: "14 March 2024" } },
+      { id: "works", label: { bn: "কাজের নাম", en: "Name of works" }, type: "text", example: { bn: "নমুনা বাজারে আরসিসি ড্রেন", en: "RCC drain at Sample Market" } },
+      { id: "line", label: { bn: "কাজের ধরন", en: "Work type" }, type: "select", example: { bn: "ড্রেন ও পয়ঃনিষ্কাশন", en: "Drains and sewerage" } },
+      { id: "value", label: { bn: "মূল চুক্তিমূল্য", en: "Original contract value" }, type: "money", example: { bn: "৳২৮,৬০,০০০", en: "Tk 28,60,000" } },
+      { id: "paid", label: { bn: "চূড়ান্ত পরিশোধ", en: "Final amount paid" }, type: "money", example: { bn: "৳২৮,৬০,০০০", en: "Tk 28,60,000" } },
+      { id: "done", label: { bn: "সমাপ্তির তারিখ", en: "Completion date" }, type: "date", example: { bn: "৯ আগস্ট ২০২৩", en: "9 August 2023" } },
       { id: "progress", label: { bn: "ভৌত / আর্থিক অগ্রগতি", en: "Physical / financial progress" }, type: "text", example: { bn: "১০০% / ১০০%", en: "100% / 100%" } },
     ],
   },
@@ -336,24 +336,24 @@ export const sections: Section[] = [
     list: true,
     fields: [
       { id: "office", label: { bn: "ইস্যুকারী অফিস", en: "Issuing office" }, type: "text", example: { bn: "নির্বাহী প্রকৌশলী, নমুনা জেলা", en: "Executive Engineer, Sample District" } },
-      { id: "fy", label: { bn: "অর্থবছর", en: "Financial year" }, type: "text", example: { bn: "২০২৪-২০২৫", en: "2024-2025" } },
-      { id: "bill", label: { bn: "বিলের পরিমাণ", en: "Bill amount" }, type: "money", example: { bn: "৳২৭,২৮,০০০", en: "Tk 27,28,000" } },
-      { id: "net", label: { bn: "নিট পরিশোধ", en: "Net payment" }, type: "money", example: { bn: "৳২০,৫৯,৬৪০", en: "Tk 20,59,640" } },
+      { id: "fy", label: { bn: "অর্থবছর", en: "Financial year" }, type: "text", example: { bn: "২০২৩-২০২৪", en: "2023-2024" } },
+      { id: "bill", label: { bn: "বিলের পরিমাণ", en: "Bill amount" }, type: "money", example: { bn: "৳১৮,৪০,০০০", en: "Tk 18,40,000" } },
+      { id: "net", label: { bn: "নিট পরিশোধ", en: "Net payment" }, type: "money", example: { bn: "৳১৬,১৯,২০০", en: "Tk 16,19,200" } },
     ],
   },
   {
     id: "personnel",
     icon: "👷",
     title: { bn: "জনবল (সিভি)", en: "Key personnel (CVs)" },
-    paper: { bn: "ফর্ম e-PW2A-5 অনুযায়ী সিভি ও সনদ", en: "CVs on Form e-PW2A-5 with certificates" },
-    why: { bn: "সাইট ইঞ্জিনিয়ার, ওয়ার্ক সুপারভাইজার ইত্যাদির যোগ্যতা ও অভিজ্ঞতা।", en: "Qualifications and experience of the Site Engineer, Work Supervisor and others." },
+    paper: { bn: "ই-জিপির নির্ধারিত সিভি ফর্ম ও সনদ", en: "CVs on the e-GP CV form with certificates" },
+    why: { bn: "সাইট ইঞ্জিনিয়ার, ফোরম্যান ইত্যাদির যোগ্যতা ও অভিজ্ঞতা।", en: "Qualifications and experience of the Site Engineer, Foreman and others." },
     usedIn: "ITT 15.1",
     list: true,
     fields: [
       { id: "post", label: { bn: "পদ", en: "Post" }, type: "select", example: { bn: "সাইট ইঞ্জিনিয়ার", en: "Site Engineer" } },
       { id: "name", label: { bn: "নাম", en: "Name" }, type: "text", example: { bn: "নমুনা প্রকৌশলী", en: "Sample Engineer" } },
       { id: "edu", label: { bn: "শিক্ষাগত যোগ্যতা", en: "Qualification" }, type: "text", example: { bn: "ডিপ্লোমা (সিভিল)", en: "Diploma (Civil)" } },
-      { id: "years", label: { bn: "মোট / একই ধরনের অভিজ্ঞতা (বছর)", en: "Total / similar experience (years)" }, type: "text", example: { bn: "৬ / ৪", en: "6 / 4" } },
+      { id: "years", label: { bn: "মোট / একই ধরনের অভিজ্ঞতা (বছর)", en: "Total / similar experience (years)" }, type: "text", example: { bn: "৫ / ৩", en: "5 / 3" } },
     ],
   },
   {
@@ -365,7 +365,7 @@ export const sections: Section[] = [
     usedIn: "ITT 16.1",
     list: true,
     fields: [
-      { id: "type", label: { bn: "যন্ত্র", en: "Machine" }, type: "select", example: { bn: "রোলার", en: "Roller" } },
+      { id: "type", label: { bn: "যন্ত্র", en: "Machine" }, type: "select", example: { bn: "কংক্রিট মিক্সার", en: "Concrete mixer" } },
       { id: "qty", label: { bn: "সংখ্যা", en: "Number" }, type: "number", example: { bn: "১", en: "1" } },
       { id: "source", label: { bn: "নিজস্ব / ভাড়া / লিজ", en: "Owned / hired / leased" }, type: "select", example: { bn: "নিজস্ব", en: "Owned" } },
     ],
@@ -379,8 +379,8 @@ export const sections: Section[] = [
     usedIn: "ITT 14.1(c)",
     list: true,
     fields: [
-      { id: "works", label: { bn: "কাজের নাম", en: "Name of works" }, type: "text", example: { bn: "নমুনা ড্রেন নির্মাণ", en: "Sample drain construction" } },
-      { id: "left", label: { bn: "বাকি কাজের মূল্য", en: "Value of work remaining" }, type: "money", example: { bn: "৳২০,৫০,০০০", en: "Tk 20,50,000" } },
+      { id: "works", label: { bn: "কাজের নাম", en: "Name of works" }, type: "text", example: { bn: "নমুনা কালভার্ট নির্মাণ", en: "Sample culvert construction" } },
+      { id: "left", label: { bn: "বাকি কাজের মূল্য", en: "Value of work remaining" }, type: "money", example: { bn: "৳৮,০০,০০০", en: "Tk 8,00,000" } },
     ],
   },
 ];
@@ -404,9 +404,9 @@ export const demoSectionState: Record<string, "done" | "check" | "todo"> = {
 
 // Synthetic entries for list sections (count shown in the hub).
 export const demoListCounts: Record<string, number> = {
-  experience: 2,
-  payments: 9,
+  experience: 1,
+  payments: 4,
   personnel: 1,
-  equipment: 5,
+  equipment: 4,
   commitments: 1,
 };

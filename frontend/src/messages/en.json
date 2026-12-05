@@ -1,10 +1,10 @@
 {
   "app": {
     "name": "TenderLoc",
-    "by": "by Vantaloc",
+    "by": "by Binary Bandits",
     "tagline": "Check your tender papers before you submit",
     "demo": "Demo with sample data. Nothing is sent anywhere.",
-    "mockTag": "Mockup · sample data only"
+    "mockTag": "Mockup · Sample data. Not a real person or firm."
   },
   "onboard": {
     "welcome": "Welcome to TenderLoc",
@@ -83,7 +83,15 @@
     "procuring": "Procuring entity",
     "back": "Back to tenders",
     "showDetails": "Show details",
-    "hideDetails": "Hide details"
+    "hideDetails": "Hide details",
+    "gFail": "❌ Does not meet",
+    "gMissing": "⬜ Paper missing",
+    "gWarn": "⚠️ Please check",
+    "gOk": "✅ Meets",
+    "fixTitle": "Your fix-list (do them in this order)",
+    "by": "by",
+    "found": "We found",
+    "verdictNo2": "Not eligible"
   },
   "docs": {
     "title": "My papers",
@@ -107,7 +115,9 @@
     "privacy": "Your paper's image stays on our server. We never ask for your e-GP password.",
     "uploading": "Reading your paper…",
     "uploadDone": "Done. Please confirm the values.",
-    "cropNote": "Sample image (synthetic)"
+    "cropNote": "Sample image (synthetic)",
+    "allOk": "Everything is correct",
+    "allOkNote": "Handwritten values still need you to type them."
   },
   "settings": {
     "title": "Settings",
@@ -115,14 +125,14 @@
     "mode": "App style",
     "modeHelp": "Simple shows only what you need. Detailed shows clauses, page numbers and every check.",
     "alerts": "Alerts",
-    "telegram": "Telegram",
-    "email": "Email",
     "whatsapp": "WhatsApp (coming soon)",
     "privacy": "Privacy",
     "privacyText": "We process your papers only to check your bids. Delete everything any time. We never ask for or store your e-GP password.",
     "deleteData": "Delete my data",
     "restart": "Restart setup",
-    "about": "TenderLoc is a demo built for Aethermind 2026. Sample data only."
+    "about": "TenderLoc is a demo built for Aethermind 2026. Sample data only.",
+    "push": "App notifications (push)",
+    "sms": "SMS"
   },
   "auth": {
     "phoneTitle": "Your mobile number",
@@ -145,7 +155,9 @@
     "enlisted": "Are you LGED enlisted?",
     "yes": "Yes",
     "no": "No",
-    "edit": "Your work profile"
+    "edit": "Your work profile",
+    "searchDistrict": "Search district (e.g. Sylhet)",
+    "allDistricts": "All 64 districts. Pick every district where you work."
   },
   "read": {
     "title": "Check a tender",
@@ -186,7 +198,8 @@
     "security": "Tender security",
     "days": "days",
     "back": "Back to check result",
-    "remind": "Remind me before the deadline"
+    "remind": "Remind me before the deadline",
+    "selfSubmit": "TenderLoc does not submit for you. You submit in e-GP yourself."
   },
   "verify": {
     "title": "Your tender profile",
@@ -221,7 +234,11 @@
     "open": "Continue",
     "undo": "Undo",
     "lockedTitle": "Alerts start after your profile is checked",
-    "lockedAction": "Finish profile"
+    "lockedAction": "Finish profile",
+    "pushLabel": "Sample phone notification",
+    "now": "now",
+    "pushTitle": "New tender: RCC drain, Cox's Bazar",
+    "pushBody": "Closes 22 December · You are likely eligible"
   },
   "flow": {
     "s1": "Matched",
@@ -244,7 +261,8 @@
   "status": {
     "ok": "OK",
     "warn": "Check",
-    "fail": "Fix"
+    "fail": "Fix",
+    "missing": "Missing"
   },
   "tprofile": {
     "title": "Tender profile",
@@ -300,5 +318,19 @@
     "steps": "1. Take photos of your papers once.  2. We tell you about tenders that fit you.  3. We show what to fix.  4. You submit in e-GP.",
     "call": "Helpline (demo)",
     "close": "Close"
+  },
+  "addTender": {
+    "button": "Add a tender (limited tenders)",
+    "title": "Add a tender",
+    "help": "Heard about a limited tender (LTM)? Add it here with its tender ID, or paste the notice.",
+    "byId": "Tender ID",
+    "byPaste": "Paste the notice",
+    "idLabel": "e-GP tender ID (numbers only)",
+    "pasteLabel": "Paste the notice text",
+    "pastePh": "Paste the notice you received (SMS, letter or message)…",
+    "save": "Add tender",
+    "added": "Tender added",
+    "next": "Next: buy the tender document on e-GP and upload its Data Sheet.",
+    "why": "e-GP does not show limited tenders (LTM) publicly. Only enlisted contractors see them, so you add them yourself."
   }
 }

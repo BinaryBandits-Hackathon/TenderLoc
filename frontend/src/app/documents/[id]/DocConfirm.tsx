@@ -11,6 +11,7 @@ import { useSettings } from "@/lib/settings";
 export function DocConfirm({ id }: { id: string }) {
   const { t, pick } = useSettings();
   const doc = docs.find((d) => d.id === id)!;
+  const [allOk, setAllOk] = useState(false);
 
   return (
     <AppShell>
@@ -39,10 +40,23 @@ export function DocConfirm({ id }: { id: string }) {
           <h2 className="mt-5 text-lg font-semibold">{t("docs.confirmTitle")}</h2>
           <p className="mb-3 text-[15px] text-muted">{t("docs.confirmHelp")}</p>
           <div className="grid gap-3">
-            {doc.fields.map((f, i) => (
-              <FieldRow key={i} f={f} />
-            ))}
+            {/* Low-confidence fields first, so the contractor checks the risky ones */}
+            {[...doc.fields]
+              .sort((a, b) => a.confidence - b.confidence)
+              .map((f, i) => (
+                <FieldRow key={`${i}-${allOk}`} f={f} forceDone={allOk && !f.handwritten} />
+              ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setAllOk(true)}
+            className="mt-4 flex min-h-16 w-full items-center justify-center gap-2 rounded-2xl bg-ok text-xl font-bold text-white"
+          >
+            <Check size={24} /> {t("docs.allOk")}
+          </button>
+          {doc.fields.some((f) => f.handwritten) && (
+            <p className="mt-2 text-center text-sm text-muted">{t("docs.allOkNote")}</p>
+          )}
         </>
       )}
 
@@ -53,14 +67,15 @@ export function DocConfirm({ id }: { id: string }) {
   );
 }
 
-function FieldRow({ f }: { f: DocField }) {
+function FieldRow({ f, forceDone }: { f: DocField; forceDone?: boolean }) {
   const { t, pick, num, mode } = useSettings();
   const [editing, setEditing] = useState(Boolean(f.handwritten));
   // Follow the language setting until the user types their own value.
   const [edited, setEdited] = useState<string | null>(null);
   const value = edited ?? pick(f.value);
   const setValue = (v: string) => setEdited(v);
-  const [done, setDone] = useState(false);
+  const [doneSelf, setDone] = useState(false);
+  const done = doneSelf || Boolean(forceDone);
   const pct = Math.round(f.confidence * 100);
   const low = f.confidence < 0.8;
 
@@ -98,7 +113,10 @@ function FieldRow({ f }: { f: DocField }) {
         </div>
       ) : (
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xl font-semibold">{value}</p>
+          <span className="flex min-w-0 items-center gap-3">
+            <Crop />
+            <p className="text-xl font-semibold">{value}</p>
+          </span>
           {done ? (
             <span className="inline-flex items-center gap-1 font-semibold text-ok">
               <Check size={18} /> {t("docs.saved")}
@@ -156,5 +174,19 @@ function SampleScan() {
       </div>
       <figcaption className="mt-1 text-xs text-muted">{t("docs.cropNote")}</figcaption>
     </figure>
+  );
+}
+
+/** Placeholder for the cropped part of the photo where this value was read (synthetic). */
+function Crop() {
+  return (
+    <span
+      aria-hidden
+      className="relative inline-block h-10 w-20 shrink-0 overflow-hidden rounded-md border border-[#cfc6b4] bg-[#fbf8f1]"
+    >
+      <span className="absolute left-2 top-2 h-1.5 w-12 rounded bg-[#3b3a36]/50" />
+      <span className="absolute left-2 top-5 h-1.5 w-8 rounded bg-[#3b3a36]/35" />
+      <span className="absolute inset-0 rounded-md ring-2 ring-inset ring-brand/50" />
+    </span>
   );
 }

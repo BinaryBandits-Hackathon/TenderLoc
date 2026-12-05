@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CircleCheck, CircleX, TriangleAlert, ChevronRight, type LucideIcon } from "lucide-react";
+import { CircleCheck, CircleDashed, CircleX, TriangleAlert, ChevronRight, type LucideIcon } from "lucide-react";
 import type { DocStatus, Status } from "@/data/mock";
 import { useSettings } from "@/lib/settings";
 
@@ -17,6 +17,7 @@ const statusStyle: Record<Status, { icon: LucideIcon; cls: string }> = {
   ok: { icon: CircleCheck, cls: "bg-ok-soft text-ok" },
   warn: { icon: TriangleAlert, cls: "bg-warn-soft text-warn" },
   fail: { icon: CircleX, cls: "bg-bad-soft text-bad" },
+  missing: { icon: CircleDashed, cls: "bg-bg text-muted" },
 };
 
 export function StatusIcon({ status, size = 22 }: { status: Status; size?: number }) {

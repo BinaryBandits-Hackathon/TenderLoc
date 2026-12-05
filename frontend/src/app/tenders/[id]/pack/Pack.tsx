@@ -32,7 +32,7 @@ export function Pack({ id }: { id: string }) {
   const copyRows = [
     { k: t("pack.firm"), v: firm },
     { k: t("pack.tenderId"), v: tender.id },
-    { k: t("pack.validity"), v: `${num(120)} ${t("pack.days")}` },
+    { k: t("pack.validity"), v: `${num(90)} ${t("pack.days")}` },
     { k: t("pack.security"), v: `৳${num(taka(tender.security))}` },
   ];
 
@@ -46,6 +46,9 @@ export function Pack({ id }: { id: string }) {
       </Link>
       <PageTitle title={t("pack.title")} subtitle={`${t("pack.subtitle")} · ${pick(tender.title)}`} />
 
+      <p className="mb-3 rounded-2xl border-2 border-brand/30 bg-brand-soft p-4 text-[16px] font-bold text-brand">
+        🙋 {t("pack.selfSubmit")}
+      </p>
       <div className={`rounded-2xl p-4 font-semibold ${open ? "bg-warn-soft text-warn" : "bg-ok-soft text-ok"}`}>
         {open ? `⚠️ ${t("pack.notReady")}` : `✅ ${t("pack.allReady")}`}
       </div>

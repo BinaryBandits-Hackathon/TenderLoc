@@ -66,8 +66,8 @@ export default function SettingsPage() {
             <Bell size={18} /> {s.t("settings.alerts")}
           </h2>
           {[
-            { label: s.t("settings.telegram"), v: tg, set: setTg },
-            { label: s.t("settings.email"), v: mail, set: setMail },
+            { label: s.t("settings.push"), v: tg, set: setTg },
+            { label: s.t("settings.sms"), v: mail, set: setMail },
           ].map((r) => (
             <div key={r.label} className="flex min-h-12 items-center justify-between">
               <span className="text-[17px]">{r.label}</span>
