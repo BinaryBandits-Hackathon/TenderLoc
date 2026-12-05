@@ -18,7 +18,7 @@ Live mockup: **https://tender.vantaloc.com** — all data is synthetic ("নম�
 | 4 | Store | Document store | Upload trade licence, TIN, VAT/BIN, enlistment, completion and payment certificates, credit line. Badges show ✅ valid / ⚠️ expiring |
 | 5 | Confirm | Confirm screen | Each value TenderLoc read is shown **next to the image crop it came from**, lowest confidence first; one tap "সব ঠিক আছে" confirms the rest |
 | 6 | Guided entry | Handwritten fields | Handwritten renewals are typed by the contractor while looking at the crop; we don't guess |
-| 7 | Find | Alerts | Push notification / SMS for matching tenders, or **"add a tender"** for a limited tender heard about elsewhere |
+| 7 | Find | Alerts | Push notification / SMS for matching tenders from saved public notices, or **"add a tender"** for a limited tender heard about elsewhere |
 | 8 | Requirements | Tender view | Upload the data sheet; TenderLoc lists 12 requirements, each with its clause |
 | 9 | Results | Verdict | Each check: ✅ pass · ❌ fail · ⚠️ check · ❓ missing (missing is never shown as fail) |
 | 10 | Fix | Bangla fix-list | What to get, from where, before which date |
@@ -26,7 +26,7 @@ Live mockup: **https://tender.vantaloc.com** — all data is synthetic ("নম�
 | — | Settings | Alerts + privacy | Push, SMS (WhatsApp later); **delete my data** in one tap |
 
 ## Alerts
-- **Web push** (free) for new matching tenders and expiry reminders.
+- **Web push** (free) for matching tenders and expiry reminders. Tenders come from saved public notices and from tenders contractors add; TenderLoc never logs in to or scrapes e-GP.
 - **SMS** for must-not-miss deadlines (~৳0.3–0.5 each).
 - **WhatsApp** later.
 Alerts carry public tender information and a link only — never document contents.

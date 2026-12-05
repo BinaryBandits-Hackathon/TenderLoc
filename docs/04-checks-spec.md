@@ -4,9 +4,9 @@ Requirement values come from **each tender's data sheet (TDS)**. Clause numbers 
 
 | # | Check | Passes when | Evidence | MVP level |
 |---|---|---|---|---|
-| 1 | Enlistment | Required enlistment present; latest renewal valid at the deadline | Enlistment certificate | Guided entry (renewals are handwritten) |
+| 1 | Enlistment | Required enlistment present; latest renewal valid at the deadline | Enlistment certificate | Should: printed certificate read; renewals always guided entry |
 | 2 | Trade licence | Valid at the deadline; business type is contractor | Trade licence | Automated |
-| 3 | Tax | TIN + return proof for the **assessment year the TDS names** + VAT/BIN (ITT 23.1) | Tax and VAT certificates | Automated; warns if the year differs |
+| 3 | Tax | TIN + return proof for the **assessment year the TDS names** + VAT/BIN (ITT 23.1) | Tax and VAT certificates | TIN/return: Must · VAT/BIN: Should; warns if the year differs |
 | 4 | General experience | ≥ N years before the notice date (ITT 13.1(a)) | Earliest dated evidence | Automated |
 | 5 | Specific experience | ≥ K **similar** completed contracts, each ≥ value, within Y years (ITT 13.1(b)) | Completion certificates + matcher | Automated; "unsure" → contractor decides |
 | 6 | Turnover | Average annual turnover ≥ minimum over N years (ITT 14.1(a)) | Payment certificates | Automated |

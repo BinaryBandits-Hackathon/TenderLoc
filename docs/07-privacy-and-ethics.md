@@ -25,4 +25,4 @@ Contractors upload tax, licence and bank documents. Trust is the product.
 - `.gitignore` blocks data, output and document files; CI will scan for ID and phone patterns from Dec 11.
 
 ## Data collection
-We used only public pages that need no login and collected them by hand. We do not scrape e-GP behind logins.
+We used only public pages that need no login and collected them by hand. We do not log in to or scrape e-GP.
