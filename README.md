@@ -4,6 +4,7 @@
 Built for **Aethermind 2026 · National Innovation Challenge** (BRAC University Computer Club), category **2.5 Industry and Enterprise Automation**.
 
 > **Round 1 status: static frontend mockup only.**
+> **Live hosted mockup:** [https://tender.vantaloc.com](https://tender.vantaloc.com) (Cloudflare Workers Static Assets)
 > Following the rulebook (§3.2, §5.3), this repository contains **no backend, database, API or AI code** before **Dec 11, 2026, 12:00 PM**.
 > Everything you can click is a frontend-only prototype running on **synthetic sample data**. "Reading", "checking" and "verifying" screens are simulated with timers; no document is uploaded or processed anywhere.
 
@@ -28,7 +29,7 @@ Accessibility for low-literacy users: Bangla first, large buttons, colour + icon
 cd frontend
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # static export to frontend/out/ (deployed on Cloudflare Pages)
+npm run build    # static export to frontend/out/ (hosted on Cloudflare Workers Static Assets at https://tender.vantaloc.com)
 ```
 
 ## Data and privacy
