@@ -25,7 +25,7 @@ export default function Onboarding() {
     if (s.ready && s.onboarded) router.replace(s.profileStatus === "none" ? "/profile/" : "/home/");
   }, [s.ready, s.onboarded, s.profileStatus, router]);
 
-  const phoneOk = /^01\d{9}$/.test(phone);
+  const phoneOk = /^0?1\d{9}$/.test(phone);
   const codeOk = /^\d{6}$/.test(code);
   const canNext =
     step === 2 ? phoneOk : step === 3 ? codeOk : step === 4 ? s.workTypes.length > 0 && s.districts.length > 0 : true;
@@ -102,15 +102,18 @@ export default function Onboarding() {
                 {s.t("auth.phoneLabel")}
               </label>
               <div className="mt-2 flex items-center gap-2 rounded-xl border border-line bg-bg px-4 focus-within:border-brand">
-                <span className="text-lg font-semibold text-muted">+88</span>
+                <span className="text-lg font-semibold text-muted">+880</span>
                 <input
                   id="phone"
                   inputMode="numeric"
                   autoComplete="tel-national"
                   value={phone}
-                  onChange={(e) => setPhone(digitsOnly(e.target.value).slice(0, 11))}
+                  onChange={(e) => {
+                    const d = digitsOnly(e.target.value).replace(/^880(?=0?1)/, "");
+                    setPhone(d.slice(0, d.startsWith("0") ? 11 : 10));
+                  }}
                   onBlur={() => setTouched(true)}
-                  placeholder="01XXXXXXXXX"
+                  placeholder="1XXXXXXXXX"
                   className="min-h-14 w-full bg-transparent text-xl tracking-wide outline-none"
                 />
               </div>
@@ -123,7 +126,7 @@ export default function Onboarding() {
             <>
               <h1 className="text-2xl font-bold">{s.t("auth.codeTitle")}</h1>
               <p className="mt-1 text-[15px] text-muted">
-                {s.t("auth.codeSentTo")} <b className="text-ink">+88 {s.num(phone)}</b>
+                {s.t("auth.codeSentTo")} <b className="text-ink">+880 {s.num(phone.replace(/^0/, ""))}</b>
               </p>
               <label htmlFor="code" className="mt-6 block text-[15px] font-semibold">
                 {s.t("auth.codeLabel")}

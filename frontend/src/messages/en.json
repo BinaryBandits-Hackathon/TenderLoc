@@ -144,7 +144,7 @@
     "codeLabel": "6-digit code",
     "verify": "Verify",
     "demoCode": "Demo: any 6 digits work. No SMS is sent.",
-    "badPhone": "Enter an 11-digit number starting with 01",
+    "badPhone": "Enter a 10-digit number starting with 1",
     "change": "Change number"
   },
   "profile": {
