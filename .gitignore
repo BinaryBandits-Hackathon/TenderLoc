@@ -1,0 +1,34 @@
+# Never commit real data or pre-build code (competition rules + privacy)
+data/
+output/
+ocr/
+bench/
+pipeline/
+*.pdf
+*.docx
+*.xlsx
+*.zip
+real/
+private/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Environments and builds
+.venv/
+venv/
+__pycache__/
+node_modules/
+.next/
+out/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
