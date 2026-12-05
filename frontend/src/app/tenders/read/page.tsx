@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Check, FileText, Loader2, ScanLine, Upload } from "lucide-react";
+import { ArrowLeft, Check, ChevronRight, CircleCheck, FileText, Loader2, ScanLine, Upload } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Card, PageTitle } from "@/components/ui";
 import { requirements } from "@/data/mock";
@@ -108,12 +108,14 @@ export default function ReadTender() {
       {phase === "done" && (
         <>
           <div className="rounded-3xl bg-ok-soft p-5">
-            <p className="text-sm font-semibold text-ok">
-              ✅ {num(requirements.length)} {t("read.found")}
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-ok">
+              <CircleCheck size={18} aria-hidden /> {num(requirements.length)} {t("read.found")}
             </p>
             <p className="mt-1 text-2xl font-bold leading-tight">{t("read.doneTitle")}</p>
             <p className="mt-1 text-[15px]">{t("read.doneHelp")}</p>
-            <p className="mt-2 truncate text-sm text-muted">📄 {name}</p>
+            <p className="mt-2 flex items-center gap-1.5 truncate text-sm text-muted">
+              <FileText size={16} className="shrink-0" aria-hidden /> {name}
+            </p>
           </div>
 
           <div className="mt-4 grid gap-2.5">
@@ -134,7 +136,7 @@ export default function ReadTender() {
                   </>
                 ) : (
                   <p className="flex items-start gap-2 text-[17px] font-semibold leading-snug">
-                    <span aria-hidden>📌</span> {pick(r.plain)}
+                    <ChevronRight size={20} className="mt-0.5 shrink-0 text-brand" aria-hidden /> {pick(r.plain)}
                   </p>
                 )}
               </Card>

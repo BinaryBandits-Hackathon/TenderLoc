@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Camera, Check, Lock, Pencil } from "lucide-react";
+import { ArrowLeft, Camera, Check, Lock, PenLine, Pencil } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { Crop, SampleScan } from "@/components/Scan";
 import { Card, DocPill } from "@/components/ui";
 import { docs, type DocField } from "@/data/mock";
 import { useSettings } from "@/lib/settings";
@@ -91,10 +92,18 @@ function FieldRow({ f, forceDone }: { f: DocField; forceDone?: boolean }) {
       </div>
 
       {f.handwritten && !done && (
-        <p className="mt-2 rounded-lg bg-warn-soft px-3 py-2 text-sm font-semibold text-warn">✍️ {t("docs.handwritten")}</p>
+        <p className="mt-2 flex items-center gap-2 rounded-lg bg-warn-soft px-3 py-2 text-sm font-semibold text-warn">
+          <PenLine size={16} aria-hidden /> {t("docs.handwritten")}
+        </p>
       )}
 
       {editing && !done ? (
+        <>
+        {f.handwritten && (
+          <div className="mt-2">
+            <Crop hand="৩০/৬/২৭" />
+          </div>
+        )}
         <div className="mt-2 flex gap-2">
           <input
             value={value}
@@ -111,6 +120,7 @@ function FieldRow({ f, forceDone }: { f: DocField; forceDone?: boolean }) {
             {t("docs.save")}
           </button>
         </div>
+        </>
       ) : (
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
           <span className="flex min-w-0 items-center gap-3">
@@ -142,51 +152,5 @@ function FieldRow({ f, forceDone }: { f: DocField; forceDone?: boolean }) {
         </div>
       )}
     </Card>
-  );
-}
-
-/** A drawn stand-in for the photographed paper. Synthetic: no real document is shown. */
-function SampleScan() {
-  const { t } = useSettings();
-  return (
-    <figure className="mt-4">
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-[#fbf8f1] p-4 shadow-inner">
-        <div className="absolute inset-2 rounded-xl border-4 border-double border-[#cfc6b4]" aria-hidden />
-        <div className="relative space-y-2.5 px-3 py-2">
-          <div className="mx-auto h-3 w-1/2 rounded bg-[#3b3a36]/70" />
-          <div className="mx-auto h-2.5 w-1/3 rounded bg-[#3b3a36]/40" />
-          {[70, 55, 80, 62].map((w, i) => (
-            <div key={i} className="flex items-center gap-3">
-              <div className="h-2 w-20 rounded bg-[#3b3a36]/35" />
-              <div className="h-2 rounded bg-[#3b3a36]/60" style={{ width: `${w}%` }} />
-            </div>
-          ))}
-          <div className="flex items-center gap-3">
-            <div className="h-2 w-20 rounded bg-[#3b3a36]/35" />
-            <div className="rounded-md border-2 border-brand px-2 py-0.5 font-[cursive] text-sm text-[#2b3a8a]">
-              ৩০/৬/২৭ ?
-            </div>
-          </div>
-          <div className="flex justify-end pt-2">
-            <div className="h-10 w-10 rounded-full border-2 border-[#7a5ea8]/50" />
-          </div>
-        </div>
-      </div>
-      <figcaption className="mt-1 text-xs text-muted">{t("docs.cropNote")}</figcaption>
-    </figure>
-  );
-}
-
-/** Placeholder for the cropped part of the photo where this value was read (synthetic). */
-function Crop() {
-  return (
-    <span
-      aria-hidden
-      className="relative inline-block h-10 w-20 shrink-0 overflow-hidden rounded-md border border-[#cfc6b4] bg-[#fbf8f1]"
-    >
-      <span className="absolute left-2 top-2 h-1.5 w-12 rounded bg-[#3b3a36]/50" />
-      <span className="absolute left-2 top-5 h-1.5 w-8 rounded bg-[#3b3a36]/35" />
-      <span className="absolute inset-0 rounded-md ring-2 ring-inset ring-brand/50" />
-    </span>
   );
 }

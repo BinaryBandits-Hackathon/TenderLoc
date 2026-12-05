@@ -1,11 +1,21 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, type LucideIcon } from "lucide-react";
 import { PlacePicker } from "@/components/PlacePicker";
 import { workLines } from "@/data/egp";
 import { useSettings } from "@/lib/settings";
 
-function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
+function Chip({
+  on,
+  label,
+  onClick,
+  icon: Icon,
+}: {
+  on: boolean;
+  label: string;
+  onClick: () => void;
+  icon?: LucideIcon;
+}) {
   return (
     <button
       type="button"
@@ -15,7 +25,7 @@ function Chip({ on, label, onClick }: { on: boolean; label: string; onClick: () 
         on ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink"
       }`}
     >
-      {on && <Check size={16} />}
+      {on ? <Check size={16} /> : Icon && <Icon size={16} className="text-brand" aria-hidden />}
       {label}
     </button>
   );
@@ -35,7 +45,8 @@ export function ProfileForm() {
             <Chip
               key={o.id}
               on={workTypes.includes(o.id)}
-              label={`${o.icon} ${pick(o.name)}`}
+              label={pick(o.name)}
+              icon={o.icon}
               onClick={() => setProfile({ workTypes: toggle(workTypes, o.id) })}
             />
           ))}

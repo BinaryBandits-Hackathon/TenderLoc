@@ -43,7 +43,7 @@
     "checkTender": "Check a tender",
     "checkTenderDesc": "Upload the tender's Data Sheet",
     "reminders": "Reminders",
-    "stats": "This month",
+    "stats": "This month (sample numbers)",
     "checksRun": "Checks run",
     "problemsCaught": "Problems caught",
     "bidsReady": "Bids ready"
@@ -84,12 +84,12 @@
     "back": "Back to tenders",
     "showDetails": "Show details",
     "hideDetails": "Hide details",
-    "gFail": "❌ Does not meet",
-    "gMissing": "⬜ Paper missing",
-    "gWarn": "⚠️ Please check",
-    "gOk": "✅ Meets",
+    "gFail": "Does not meet",
+    "gMissing": "Paper missing",
+    "gWarn": "Please check",
+    "gOk": "Meets",
     "fixTitle": "Your fix-list (do them in this order)",
-    "by": "by",
+    "by": "By {d}",
     "found": "We found",
     "verdictNo2": "Not eligible"
   },
@@ -112,7 +112,7 @@
     "saved": "Saved",
     "confidence": "Reading confidence",
     "back": "Back to my papers",
-    "privacy": "Your paper's image stays on our server. We never ask for your e-GP password.",
+    "privacy": "Your papers stay private; only you can see them. We never ask for your e-GP password.",
     "uploading": "Reading your paper…",
     "uploadDone": "Done. Please confirm the values.",
     "cropNote": "Sample image (synthetic)",
@@ -240,7 +240,9 @@
     "pushLabel": "Sample phone notification",
     "now": "now",
     "pushTitle": "New tender: RCC drain, Cox's Bazar",
-    "pushBody": "Closes 22 December · You are likely eligible"
+    "pushBody": "Closes 22 December · You are likely eligible",
+    "yourArea": "your area",
+    "notYourArea": "outside your chosen area (sample)"
   },
   "flow": {
     "s1": "Matched",

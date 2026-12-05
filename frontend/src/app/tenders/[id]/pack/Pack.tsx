@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, Bell, Check, Copy, Download, FileText, ListChecks, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Bell, Check, CircleCheck, Copy, Download, FileText, Hand, ListChecks, ShieldCheck, TriangleAlert } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Card, PageTitle, Toggle } from "@/components/ui";
 import { guideSteps, packCheckMap, packItems, tenders, type PackItem } from "@/data/mock";
@@ -46,11 +46,16 @@ export function Pack({ id }: { id: string }) {
       </Link>
       <PageTitle title={t("pack.title")} subtitle={`${t("pack.subtitle")} · ${pick(tender.title)}`} />
 
-      <p className="mb-3 rounded-2xl border-2 border-brand/30 bg-brand-soft p-4 text-[16px] font-bold text-brand">
-        🙋 {t("pack.selfSubmit")}
+      <p className="mb-3 flex items-start gap-2 rounded-2xl border-2 border-brand/30 bg-brand-soft p-4 text-[16px] font-bold text-brand">
+        <Hand size={20} className="mt-0.5 shrink-0" aria-hidden /> {t("pack.selfSubmit")}
       </p>
-      <div className={`rounded-2xl p-4 font-semibold ${open ? "bg-warn-soft text-warn" : "bg-ok-soft text-ok"}`}>
-        {open ? `⚠️ ${t("pack.notReady")}` : `✅ ${t("pack.allReady")}`}
+      <div className={`flex items-start gap-2 rounded-2xl p-4 font-semibold ${open ? "bg-warn-soft text-warn" : "bg-ok-soft text-ok"}`}>
+        {open ? (
+          <TriangleAlert size={20} className="mt-0.5 shrink-0" aria-hidden />
+        ) : (
+          <CircleCheck size={20} className="mt-0.5 shrink-0" aria-hidden />
+        )}
+        {open ? t("pack.notReady") : t("pack.allReady")}
       </div>
 
       {/* Files in upload order */}

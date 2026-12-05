@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BadgeCheck, Camera, ChevronRight, Info, Layers, Loader2, Smartphone } from "lucide-react";
+import { BadgeCheck, Camera, ChevronRight, CircleCheck, Info, Layers, Loader2, Smartphone } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Speak } from "@/components/Speak";
 import { Card } from "@/components/ui";
@@ -134,8 +134,8 @@ export default function TenderProfile() {
               const st = stateOf(id);
               return (
                 <Link key={id} href={`/profile/${id}/`} className="flex min-h-[72px] items-center gap-3 px-4 py-3">
-                  <span className="text-3xl leading-none" aria-hidden>
-                    {s.icon}
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand" aria-hidden>
+                    <s.icon size={26} />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[17px] font-semibold leading-snug">{pick(s.title)}</span>
@@ -145,7 +145,7 @@ export default function TenderProfile() {
                     </span>
                   </span>
                   <span className={`whitespace-nowrap rounded-full px-3 py-1 text-sm font-bold ${pill[st]}`}>
-                    {st === "done" ? "✓ " : st === "check" ? "! " : "+ "}
+                    {st === "done" ? "" : st === "check" ? "! " : "+ "}
                     {t(`tprofile.${st}`)}
                   </span>
                 </Link>
@@ -170,7 +170,7 @@ export default function TenderProfile() {
             href="/alerts/"
             className="flex min-h-14 items-center justify-center rounded-2xl bg-ok text-lg font-bold text-white"
           >
-            ✓ {t("verify.verified")} · {t("alerts.title")} →
+            <CircleCheck size={20} className="mr-1.5" aria-hidden /> {t("verify.verified")} · {t("alerts.title")}
           </Link>
         ) : (
           <button

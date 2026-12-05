@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bell, CircleHelp, FolderOpen, Gavel, House, Settings } from "lucide-react";
+import { Bell, CircleHelp, FlaskConical, FolderOpen, Gavel, House, Phone, Settings } from "lucide-react";
 import { Speak } from "@/components/Speak";
 import { alerts } from "@/data/mock";
 import { useSettings } from "@/lib/settings";
@@ -103,7 +103,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="rise flex-1 px-4 pb-28 pt-4 md:px-0 md:pb-10">
           {/* Round 1 rule: this is a frontend-only mockup on sample data */}
           <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs font-semibold text-warn">
-            🧪 {t("app.mockTag")}
+            <FlaskConical size={14} aria-hidden /> {t("app.mockTag")}
           </p>
           {children}
         </main>
@@ -134,8 +134,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </ol>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Speak text={t("help.steps")} />
-              <span className="rounded-full bg-brand-soft px-3 py-2 text-sm font-semibold text-brand">
-                📞 {t("help.call")}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-2 text-sm font-semibold text-brand">
+                <Phone size={16} aria-hidden /> {t("help.call")}
               </span>
             </div>
             <button

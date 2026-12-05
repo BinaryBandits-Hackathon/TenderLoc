@@ -41,8 +41,8 @@ export default function TenderTypes() {
                 aria-expanded={isOpen}
                 className="flex w-full items-center gap-3 px-4 py-4 text-left"
               >
-                <span className="text-4xl leading-none" aria-hidden>
-                  {c.icon}
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand" aria-hidden>
+                  <c.icon size={30} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-bold">{pick(c.name)}</span>
@@ -116,8 +116,8 @@ export default function TenderTypes() {
                 on ? "border-brand bg-brand-soft" : "border-line bg-surface"
               }`}
             >
-              <span className="text-2xl" aria-hidden>
-                {w.icon}
+              <span className="text-brand" aria-hidden>
+                <w.icon size={24} />
               </span>
               <span className="flex-1">{pick(w.name)}</span>
               {on && <Check size={20} className="text-brand" />}

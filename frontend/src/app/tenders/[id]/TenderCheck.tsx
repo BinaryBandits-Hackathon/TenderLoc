@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowLeft, Building2, CalendarClock, Check as CheckIcon, Loader2, Package, ShieldCheck, Upload } from "lucide-react";
+import { AlarmClock, ArrowLeft, Building2, CalendarClock, Check as CheckIcon, CircleCheck, Loader2, Package, ShieldCheck, Upload } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Speak } from "@/components/Speak";
 import { Card, StatusIcon, useDate } from "@/components/ui";
@@ -130,10 +130,10 @@ export function TenderCheck({ id }: { id: string }) {
               <p className="text-sm font-semibold text-bad">{t("check.result")}</p>
               <p className="mt-1 text-2xl font-bold leading-tight text-ink">{t("check.verdictFix")}</p>
               <div className="mt-4 grid grid-cols-4 gap-2 text-center">
-                <Count n={fails} label={t("status.fail")} icon="❌" num={num} />
-                <Count n={missing} label={t("status.missing")} icon="⬜" num={num} />
-                <Count n={warns} label={t("status.warn")} icon="⚠️" num={num} />
-                <Count n={oks} label={t("status.ok")} icon="✅" num={num} />
+                <Count n={fails} label={t("status.fail")} status="fail" num={num} />
+                <Count n={missing} label={t("status.missing")} status="missing" num={num} />
+                <Count n={warns} label={t("status.warn")} status="warn" num={num} />
+                <Count n={oks} label={t("status.ok")} status="ok" num={num} />
               </div>
               <Speak className="mt-3" text={`${t("check.verdictFix")}. ${fixList.map((c) => pick(c.action ?? c.simple)).join(". ")}`} />
             </div>
@@ -157,8 +157,8 @@ export function TenderCheck({ id }: { id: string }) {
             if (!items.length) return null;
             return (
               <section key={g.status}>
-                <h2 className="mb-2 mt-6 text-lg font-semibold">
-                  {t(g.key)} · {num(items.length)}
+                <h2 className="mb-2 mt-6 flex items-center gap-2 text-lg font-semibold">
+                  <StatusIcon status={g.status} size={16} /> {t(g.key)} · {num(items.length)}
                 </h2>
                 <div className="grid gap-2.5">
                   {items.map((c) => (
@@ -224,20 +224,21 @@ function ReadyCard() {
   const { t } = useSettings();
   return (
     <div className="mt-4 rounded-3xl bg-ok-soft p-5">
-      <p className="text-sm font-semibold text-ok">✅ {t("check.result")}</p>
+      <p className="flex items-center gap-1.5 text-sm font-semibold text-ok">
+        <CircleCheck size={18} aria-hidden /> {t("check.result")}
+      </p>
       <p className="mt-1 text-2xl font-bold leading-tight">{t("flow.readyTitle")}</p>
       <p className="mt-2 text-[15px]">{t("flow.readyHelp")}</p>
     </div>
   );
 }
 
-function Count({ n, label, icon, num }: { n: number; label: string; icon: string; num: (n: number) => string }) {
+function Count({ n, label, status, num }: { n: number; label: string; status: Status; num: (n: number) => string }) {
   return (
-    <div className="rounded-2xl bg-surface px-1 py-3">
-      <p className="text-2xl font-bold leading-none">{num(n)}</p>
-      <p className="mt-1 text-[11px] font-semibold text-muted">
-        {icon} {label}
-      </p>
+    <div className="flex flex-col items-center rounded-2xl bg-surface px-1 py-3">
+      <StatusIcon status={status} size={16} />
+      <p className="mt-1.5 text-2xl font-bold leading-none">{num(n)}</p>
+      <p className="mt-1 text-[11px] font-semibold text-muted">{label}</p>
     </div>
   );
 }
@@ -257,8 +258,8 @@ function FixLine({ c, n, onFixed }: { c: Check; n: number; onFixed: () => void }
         <div className="min-w-0 flex-1">
           <p className="text-[16px] font-semibold leading-snug">{pick(c.action ?? c.simple)}</p>
           {c.due && (
-            <p className="mt-0.5 text-sm font-semibold text-bad">
-              ⏰ {fmt(c.due)} {t("check.by")}
+            <p className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold text-bad">
+              <AlarmClock size={16} aria-hidden /> {t("check.by").replace("{d}", fmt(c.due))}
             </p>
           )}
           <button
@@ -307,7 +308,7 @@ function ResultRow({ c, fixedNow }: { c: Check; fixedNow?: boolean }) {
         <StatusIcon status={c.status} size={20} />
         <div className="min-w-0 flex-1">
           <p className="text-[16px] font-semibold leading-snug">{pick(c.name)}</p>
-          <p className="text-[15px]">{fixedNow ? `✓ ${t("fixflow.uploaded")}` : pick(c.simple)}</p>
+          <p className="text-[15px]">{fixedNow ? t("fixflow.uploaded") : pick(c.simple)}</p>
           <dl className="mt-2 grid gap-1 text-sm">
             <Row k={t("check.required")} v={pick(c.required)} />
             <Row k={t("check.found")} v={pick(c.yours)} />

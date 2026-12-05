@@ -1,14 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { BadgeCheck, Building2, CalendarClock, Info, Plus } from "lucide-react";
+import { BadgeCheck, Building2, CalendarClock, CircleCheck, Info, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Card, PageTitle, useDate } from "@/components/ui";
+import { DISTRICTS } from "@/data/geo";
 import { alerts, tenders } from "@/data/mock";
 import { useSettings } from "@/lib/settings";
 
 export default function Alerts() {
-  const { t, pick, profileStatus, interested, dismissed, setFlow } = useSettings();
+  const { t, pick, lang, profileStatus, interested, dismissed, setFlow, districts } = useSettings();
+  // Is the tender's district (or one of its upazilas) among the contractor's chosen places?
+  const inMyArea = (d: string) => districts.some((x) => x === d || x.startsWith(`${d}/`));
+  const placeName = (d: string) => {
+    const p = DISTRICTS.find((x) => x[0] === d);
+    return p ? (lang === "bn" ? p[1] : p[2]) : d;
+  };
   const fmt = useDate();
 
   return (
@@ -68,6 +75,13 @@ export default function Alerts() {
 
               <p className="mt-3 text-sm font-semibold text-muted">{t("alerts.why")}</p>
               <div className="mt-1 flex flex-wrap gap-1.5">
+                <span
+                  className={`rounded-full px-2.5 py-1 text-sm ${
+                    inMyArea(a.place) ? "bg-brand-soft font-semibold text-brand" : "bg-bg text-muted"
+                  }`}
+                >
+                  {placeName(a.place)} · {inMyArea(a.place) ? t("alerts.yourArea") : t("alerts.notYourArea")}
+                </span>
                 {a.reasons.map((r, i) => (
                   <span key={i} className="rounded-full bg-bg px-2.5 py-1 text-sm">
                     {pick(r)}
@@ -78,7 +92,9 @@ export default function Alerts() {
               <div className="mt-4 border-t border-line pt-3">
                 {yes ? (
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-semibold text-ok">✓ {t("alerts.interested")}</span>
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-ok">
+                      <CircleCheck size={18} aria-hidden /> {t("alerts.interested")}
+                    </span>
                     <Link
                       href={`/tenders/${tender.id}/`}
                       className="inline-flex min-h-11 items-center rounded-xl bg-brand px-4 font-bold text-white"

@@ -101,11 +101,11 @@ export const checks: Check[] = [
     name: { bn: "একই ধরনের কাজের অভিজ্ঞতা", en: "Similar work experience" },
     status: "fail",
     simple: { bn: "আরসিসি ড্রেনের যে কাজ দিয়েছেন, তার মূল্য কম।", en: "Your RCC drain job is below the minimum value." },
-    action: { bn: "৳৩৫ লক্ষ বা বেশি মূল্যের আরসিসি ড্রেন/পয়ঃনিষ্কাশন কাজের সমাপ্তি সনদ যোগ করুন", en: "Add a completion certificate for an RCC drain job worth Tk 35 lakh or more" },
+    action: { bn: "৳৩০ লক্ষ বা বেশি মূল্যের আরসিসি ড্রেন/পয়ঃনিষ্কাশন কাজের সমাপ্তি সনদ যোগ করুন", en: "Add a completion certificate for an RCC drain job worth Tk 30 lakh or more" },
     due: "2026-12-12",
     clause: "ITT 13.1(b)",
     page: 3,
-    required: { bn: "≥ ১টি আরসিসি ড্রেন, প্রতিটি ≥ ৳৩৫ লক্ষ, গত ৭ বছরে", en: "≥ 1 RCC drain, each ≥ Tk 35 lakh, last 7 years" },
+    required: { bn: "≥ ১টি আরসিসি ড্রেন, প্রতিটি ≥ ৳৩০ লক্ষ, গত ৭ বছরে", en: "≥ 1 RCC drain, each ≥ Tk 30 lakh, last 7 years" },
     yours: { bn: "১টি, ৳২৮,৬০,০০০ (২০২৩)", en: "1, Tk 28,60,000 (2023)" },
     evidence: { bn: "কাজ সমাপ্তি সনদ #১", en: "Completion certificate #1" },
   },
@@ -158,7 +158,7 @@ export const checks: Check[] = [
     clause: "ITT 15.1",
     page: 3,
     required: { bn: "সাইট ইঞ্জিনিয়ার + ফোরম্যান", en: "Site Engineer + Foreman" },
-    yours: { bn: "সাইট ইঞ্জিনিয়ার ✓, ফোরম্যান ✗", en: "Site Engineer ✓, Foreman ✗" },
+    yours: { bn: "সাইট ইঞ্জিনিয়ার আছে, ফোরম্যান নেই", en: "Site Engineer: yes, Foreman: none" },
     evidence: { bn: "সিভি (১টি)", en: "CVs (1)" },
   },
   {
@@ -171,7 +171,7 @@ export const checks: Check[] = [
     clause: "ITT 23.1(f)",
     page: 4,
     required: { bn: "টিআইএন + করবর্ষ ২০২৫-২০২৬ + ভ্যাট/বিআইএন", en: "TIN + AY 2025-2026 return + VAT/BIN" },
-    yours: { bn: "টিআইএন ✓, করবর্ষ ২০২৪-২০২৫, বিআইএন ✓", en: "TIN ✓, AY 2024-2025, BIN ✓" },
+    yours: { bn: "টিআইএন আছে, করবর্ষ ২০২৪-২০২৫, বিআইএন আছে", en: "TIN: yes, AY 2024-2025, BIN: yes" },
     evidence: { bn: "আয়কর সনদ, ভ্যাট সনদ", en: "Tax certificate, VAT certificate" },
   },
   {
@@ -250,7 +250,7 @@ export type Requirement = { name: Bi; plain: Bi; value: Bi; clause: string; page
 export const requirements: Requirement[] = [
   { name: { bn: "লাইসেন্স", en: "Licence" }, plain: { bn: "এলজিইডিতে তালিকাভুক্ত হতে হবে", en: "You must be LGED enlisted" }, value: { bn: "শুধু এলজিইডি তালিকাভুক্ত", en: "LGED enlisted only" }, clause: "ITT 5.13", page: 1, confidence: 0.98 },
   { name: { bn: "সাধারণ অভিজ্ঞতা", en: "General experience" }, plain: { bn: "অন্তত ৪ বছর কাজের অভিজ্ঞতা", en: "At least 4 years of work" }, value: { bn: "কমপক্ষে ৪ বছর", en: "At least 4 years" }, clause: "ITT 13.1(a)", page: 2, confidence: 0.97 },
-  { name: { bn: "একই ধরনের কাজ", en: "Similar work" }, plain: { bn: "আগে অন্তত ১টি বড় আরসিসি ড্রেনের কাজ করেছেন", en: "You did at least 1 big RCC drain job before" }, value: { bn: "১টি আরসিসি ড্রেন, প্রতিটি ≥ ৳৩৫ লক্ষ, গত ৭ বছরে", en: "1 RCC drain, each ≥ Tk 35 lakh, last 7 years" }, clause: "ITT 13.1(b)", page: 3, confidence: 0.93 },
+  { name: { bn: "একই ধরনের কাজ", en: "Similar work" }, plain: { bn: "আগে অন্তত ১টি বড় আরসিসি ড্রেনের কাজ করেছেন", en: "You did at least 1 big RCC drain job before" }, value: { bn: "১টি আরসিসি ড্রেন, প্রতিটি ≥ ৳৩০ লক্ষ, গত ৭ বছরে", en: "1 RCC drain, each ≥ Tk 30 lakh, last 7 years" }, clause: "ITT 13.1(b)", page: 3, confidence: 0.93 },
   { name: { bn: "গড় বার্ষিক টার্নওভার", en: "Average annual turnover" }, plain: { bn: "গত ৩ বছরে বছরে গড়ে ৪০ লক্ষ টাকার বেশি কাজের টাকা পেয়েছেন", en: "You were paid over Tk 40 lakh a year on average (3 years)" }, value: { bn: "> ৳৪০,০০,০০০ (গত ৩ অর্থবছর)", en: "> Tk 40,00,000 (last 3 financial years)" }, clause: "ITT 14.1(a)", page: 3, confidence: 0.96 },
   { name: { bn: "তরল সম্পদ", en: "Liquid assets" }, plain: { bn: "ব্যাংকের চিঠিতে অন্তত ২২ লক্ষ টাকা দেখাতে হবে", en: "A bank letter showing at least Tk 22 lakh" }, value: { bn: "≥ ৳২২,০০,০০০; সাধারণ ব্যাংক স্টেটমেন্ট চলবে না", en: "≥ Tk 22,00,000; a plain bank statement does not count" }, clause: "ITT 14.1(b)", page: 3, confidence: 0.95 },
   { name: { bn: "টেন্ডার সক্ষমতা", en: "Tender capacity" }, plain: { bn: "হাতে থাকা কাজ বাদ দিয়েও যথেষ্ট সামর্থ্য", en: "Enough capacity after your current works" }, value: { bn: "≥ ৳৪৫,০০,০০০ (A×N×1.25−B)", en: "≥ Tk 45,00,000 (A×N×1.25−B)" }, clause: "ITT 14.1(c)", page: 3, confidence: 0.94 },
@@ -271,7 +271,7 @@ export const packItems: PackItem[] = [
   { file: "03_LGED_Enlistment.pdf", name: { bn: "এলজিইডি তালিকাভুক্তি বই", en: "LGED enlistment book" }, status: "fix", note: { bn: "নবায়নের তারিখ নিশ্চিত করুন", en: "Confirm the renewal date" } },
   { file: "04_TIN_TaxReturn.pdf", name: { bn: "টিআইএন + আয়কর সনদ", en: "TIN + income tax certificate" }, status: "fix", note: { bn: "২০২৫-২০২৬ করবর্ষের সনদ লাগবে", en: "Needs the 2025-2026 certificate" } },
   { file: "05_VAT_BIN.pdf", name: { bn: "ভ্যাট/বিআইএন সনদ", en: "VAT / BIN certificate" }, status: "ready" },
-  { file: "06_Completion_Drain.pdf", name: { bn: "কাজ সমাপ্তি সনদ (আরসিসি ড্রেন)", en: "Completion certificate (RCC drain)" }, status: "fix", note: { bn: "৳৩৫ লক্ষ+ মূল্যের সনদ লাগবে", en: "Needs a Tk 35 lakh+ certificate" } },
+  { file: "06_Completion_Drain.pdf", name: { bn: "কাজ সমাপ্তি সনদ (আরসিসি ড্রেন)", en: "Completion certificate (RCC drain)" }, status: "fix", note: { bn: "৳৩০ লক্ষ+ মূল্যের সনদ লাগবে", en: "Needs a Tk 30 lakh+ certificate" } },
   { file: "07_PaymentCertificates.pdf", name: { bn: "পরিশোধ সনদ", en: "Payment certificates" }, status: "fix", note: { bn: "বাকি অর্থবছরের সনদ যোগ করুন", en: "Add the missing years" } },
   { file: "08_BankCreditLine.pdf", name: { bn: "ব্যাংকের ক্রেডিট লাইন চিঠি", en: "Bank credit line letter" }, status: "ready" },
   { file: "09_AuditReport.pdf", name: { bn: "অডিট রিপোর্ট", en: "Audit report" }, status: "missing" },
@@ -294,16 +294,16 @@ export const packCheckMap: Record<string, number> = {
 export const profileDocIds = ["trade-licence", "enlistment", "tax", "vat", "credit-line", "completion-1", "payments"];
 
 // ---- Alerts: e-GP notices matched to this contractor's profile ----
-export type Alert = { tenderId: string; when: Bi; reasons: Bi[]; fit: "likely" | "check" | "no" };
+export type Alert = { tenderId: string; when: Bi; place: string; reasons: Bi[]; fit: "likely" | "check" | "no" }; // place = district id from geo.ts
 
 export const alerts: Alert[] = [
   {
     tenderId: "SYN-2026-0141",
     when: { bn: "আজ, সকাল ৯:১০", en: "Today, 9:10 AM" },
+    place: "d9",
     reasons: [
       { bn: "ড্রেনের কাজ", en: "Drain work" },
-      { bn: "কক্সবাজার", en: "Cox's Bazar" },
-      { bn: "এলজিইডি তালিকাভুক্তি লাগবে ✓", en: "LGED enlistment needed ✓" },
+      { bn: "এলজিইডি তালিকাভুক্তি লাগবে", en: "LGED enlistment needed" },
       { bn: "জামানত ৳৯০ হাজার", en: "Security Tk 90 thousand" },
     ],
     fit: "likely",
@@ -311,9 +311,9 @@ export const alerts: Alert[] = [
   {
     tenderId: "SYN-2026-0152",
     when: { bn: "গতকাল", en: "Yesterday" },
+    place: "d39",
     reasons: [
       { bn: "রাস্তার কাজ", en: "Road work" },
-      { bn: "সুনামগঞ্জ", en: "Sunamganj" },
       { bn: "জামানত ৳৪৫ হাজার", en: "Security Tk 45 thousand" },
     ],
     fit: "likely",
@@ -321,10 +321,8 @@ export const alerts: Alert[] = [
   {
     tenderId: "SYN-2026-0163",
     when: { bn: "২ দিন আগে", en: "2 days ago" },
-    reasons: [
-      { bn: "ভবন নির্মাণ (আপনার প্রোফাইলে নেই)", en: "Building work (not in your profile)" },
-      { bn: "রাঙ্গামাটি", en: "Rangamati" },
-    ],
+    place: "d4",
+    reasons: [{ bn: "ভবন নির্মাণ (আপনার প্রোফাইলে নেই)", en: "Building work (not in your profile)" }],
     fit: "check",
   },
 ];

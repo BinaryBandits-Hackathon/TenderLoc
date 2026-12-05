@@ -4,6 +4,7 @@
 // (trade licence, LGED enlistment book, eReturn, VAT Mushak-2.3, completion and payment
 // certificates, Data Sheet clauses). All VALUES shown in the app are synthetic.
 import type { Bi } from "@/lib/settings";
+import { Banknote, BookOpen, BrickWall, Bridge, ChartColumn, Construction, Droplets, Fence, Flag, HardHat, Hourglass, Landmark, Laptop, Milestone, Package, Receipt, Route, School, ScrollText, SprayCan, Tag, Tractor, User, Waves, type LucideIcon } from "lucide-react";
 
 // ---------------------------------------------------------------------------
 // 1) Tender type tree:  Category → Method / standard document → work type
@@ -18,12 +19,12 @@ export type StdDoc = {
   needs: Bi[]; // what this type usually asks the bidder for (details always come from the Data Sheet)
 };
 
-export type Category = { id: string; icon: string; name: Bi; desc: Bi; docs: StdDoc[] };
+export type Category = { id: string; icon: LucideIcon; name: Bi; desc: Bi; docs: StdDoc[] };
 
 export const categories: Category[] = [
   {
     id: "works",
-    icon: "🏗️",
+    icon: Construction,
     name: { bn: "পূর্ত কাজ (Works)", en: "Works" },
     desc: { bn: "রাস্তা, ব্রিজ, ভবন, ড্রেন ইত্যাদি নির্মাণ", en: "Roads, bridges, buildings, drains and other construction" },
     docs: [
@@ -82,7 +83,7 @@ export const categories: Category[] = [
   },
   {
     id: "goods",
-    icon: "📦",
+    icon: Package,
     name: { bn: "মালামাল (Goods)", en: "Goods" },
     desc: { bn: "যন্ত্রপাতি, আসবাব, কম্পিউটার, ওষুধ ইত্যাদি সরবরাহ", en: "Supply of equipment, furniture, computers, medicines and more" },
     docs: [
@@ -125,7 +126,7 @@ export const categories: Category[] = [
   },
   {
     id: "physical",
-    icon: "🧹",
+    icon: SprayCan,
     name: { bn: "ভৌত সেবা (Physical services)", en: "Physical services" },
     desc: { bn: "পরিচ্ছন্নতা, নিরাপত্তা, আউটসোর্সিং জনবল ইত্যাদি", en: "Cleaning, security, outsourced staff and similar" },
     docs: [
@@ -155,15 +156,15 @@ export const categories: Category[] = [
 ];
 
 // Works sub-types used for "similar work" matching (LGED-style work lines).
-export const workLines: { id: string; icon: string; name: Bi }[] = [
-  { id: "road-bc", icon: "🛣️", name: { bn: "রাস্তা: বিটুমিনাস কার্পেটিং", en: "Road: bituminous carpeting" } },
-  { id: "road-hbb", icon: "🧱", name: { bn: "রাস্তা: এইচবিবি / ইট বিছানো", en: "Road: HBB / brick-paved" } },
-  { id: "road-rcc", icon: "🛤️", name: { bn: "রাস্তা: আরসিসি / সিসি", en: "Road: RCC / CC" } },
-  { id: "bridge", icon: "🌉", name: { bn: "ব্রিজ ও কালভার্ট", en: "Bridges and culverts" } },
-  { id: "building", icon: "🏫", name: { bn: "ভবন (স্কুল, অফিস, কমপ্লেক্স)", en: "Buildings (schools, offices, complexes)" } },
-  { id: "drain", icon: "🚰", name: { bn: "ড্রেন ও পয়ঃনিষ্কাশন", en: "Drains and sewerage" } },
-  { id: "water", icon: "💧", name: { bn: "পানি সরবরাহ ও স্যানিটেশন", en: "Water supply and sanitation" } },
-  { id: "wall", icon: "🧱", name: { bn: "সীমানা প্রাচীর ও ছোট নির্মাণ", en: "Boundary walls and small works" } },
+export const workLines: { id: string; icon: LucideIcon; name: Bi }[] = [
+  { id: "road-bc", icon: Route, name: { bn: "রাস্তা: বিটুমিনাস কার্পেটিং", en: "Road: bituminous carpeting" } },
+  { id: "road-hbb", icon: BrickWall, name: { bn: "রাস্তা: এইচবিবি / ইট বিছানো", en: "Road: HBB / brick-paved" } },
+  { id: "road-rcc", icon: Milestone, name: { bn: "রাস্তা: আরসিসি / সিসি", en: "Road: RCC / CC" } },
+  { id: "bridge", icon: Bridge, name: { bn: "ব্রিজ ও কালভার্ট", en: "Bridges and culverts" } },
+  { id: "building", icon: School, name: { bn: "ভবন (স্কুল, অফিস, কমপ্লেক্স)", en: "Buildings (schools, offices, complexes)" } },
+  { id: "drain", icon: Waves, name: { bn: "ড্রেন ও পয়ঃনিষ্কাশন", en: "Drains and sewerage" } },
+  { id: "water", icon: Droplets, name: { bn: "পানি সরবরাহ ও স্যানিটেশন", en: "Water supply and sanitation" } },
+  { id: "wall", icon: Fence, name: { bn: "সীমানা প্রাচীর ও ছোট নির্মাণ", en: "Boundary walls and small works" } },
 ];
 
 // ---------------------------------------------------------------------------
@@ -183,7 +184,7 @@ export type Field = {
 
 export type Section = {
   id: string;
-  icon: string;
+  icon: LucideIcon;
   title: Bi;
   paper: Bi; // the paper the dealer photographs
   why: Bi; // one plain sentence: why we need it
@@ -195,7 +196,7 @@ export type Section = {
 export const sections: Section[] = [
   {
     id: "owner",
-    icon: "🧑",
+    icon: User,
     title: { bn: "মালিক ও প্রতিষ্ঠান", en: "Owner and business" },
     paper: { bn: "মালিকের ছবি + জাতীয় পরিচয়পত্র", en: "Owner's photo + national ID" },
     why: { bn: "ই-জিপিতে দরপত্রে স্বাক্ষর করবেন যিনি, তাঁর পরিচয় মেলাতে।", en: "To match the person who signs the bid in e-GP." },
@@ -211,7 +212,7 @@ export const sections: Section[] = [
   },
   {
     id: "tradeLicence",
-    icon: "📜",
+    icon: ScrollText,
     title: { bn: "ট্রেড লাইসেন্স", en: "Trade licence" },
     paper: { bn: "পৌরসভা / সিটি কর্পোরেশন / ইউনিয়ন পরিষদের ট্রেড লাইসেন্স", en: "Municipality / city corporation / union parishad trade licence" },
     why: { bn: "জমার শেষ তারিখে লাইসেন্স বৈধ থাকতে হবে।", en: "The licence must be valid on the submission deadline." },
@@ -227,7 +228,7 @@ export const sections: Section[] = [
   },
   {
     id: "enlistment",
-    icon: "📘",
+    icon: BookOpen,
     title: { bn: "এলজিইডি তালিকাভুক্তি বই", en: "LGED enlistment book" },
     paper: { bn: "ঠিকাদার তালিকাভুক্তি বহি (প্রথম পাতা + সর্বশেষ নবায়নের পাতা)", en: "Contractor enlistment book (first page + latest renewal page)" },
     why: { bn: "সীমিত দরপত্রে (LTM) আর যেখানে ‘এলজিইডি তালিকাভুক্ত’ চাওয়া হয়, সেখানে লাগে।", en: "Needed for limited tendering (LTM) and wherever 'LGED enlisted' is required." },
@@ -242,7 +243,7 @@ export const sections: Section[] = [
   },
   {
     id: "tax",
-    icon: "🧾",
+    icon: Receipt,
     title: { bn: "আয়কর (টিআইএন ও রিটার্ন)", en: "Income tax (TIN and return)" },
     paper: { bn: "ই-রিটার্ন আয়কর সনদ (QR কোডসহ)", en: "eReturn income tax certificate (with QR code)" },
     why: { bn: "ডেটা শিটে যে করবর্ষ চাওয়া হয়, সেই বছরের রিটার্ন জমার প্রমাণ লাগে।", en: "Proof of filing for the assessment year named in the Data Sheet." },
@@ -255,7 +256,7 @@ export const sections: Section[] = [
   },
   {
     id: "vat",
-    icon: "🏷️",
+    icon: Tag,
     title: { bn: "ভ্যাট নিবন্ধন (বিআইএন)", en: "VAT registration (BIN)" },
     paper: { bn: "মূসক-২.৩ ভ্যাট নিবন্ধন সনদ", en: "Mushak-2.3 VAT registration certificate" },
     why: { bn: "দরপত্রে ভ্যাট নিবন্ধন / বিআইএন জমা দিতে হয়।", en: "The bid must include VAT registration / BIN." },
@@ -269,20 +270,20 @@ export const sections: Section[] = [
   },
   {
     id: "egp",
-    icon: "💻",
+    icon: Laptop,
     title: { bn: "ই-জিপি নিবন্ধন", en: "e-GP registration" },
     paper: { bn: "ই-জিপি নিবন্ধনের তথ্য (পাসওয়ার্ড নয়)", en: "e-GP registration details (not the password)" },
     why: { bn: "নিবন্ধনের মেয়াদ শেষ হলে দরপত্র জমা দেওয়া যায় না।", en: "You cannot submit if your e-GP registration has expired." },
     usedIn: "e-GP registration",
     fields: [
-      { id: "email", label: { bn: "ই-জিপি লগ-ইন ইমেইল", en: "e-GP login email" }, type: "text", example: { bn: "example@mail.com", en: "example@mail.com" } },
+      { id: "email", label: { bn: "ই-জিপি লগ-ইন ইমেইল (ঐচ্ছিক)", en: "e-GP login email (optional)" }, type: "text", example: { bn: "example@mail.com", en: "example@mail.com" }, hint: { bn: "না দিলেও চলবে। পাসওয়ার্ড আমরা কখনো চাই না।", en: "You can skip this. We never ask for your password." } },
       { id: "regTo", label: { bn: "নিবন্ধনের মেয়াদ", en: "Registration valid until" }, type: "date", example: { bn: "২০ এপ্রিল ২০২৭", en: "20 April 2027" } },
       { id: "bank", label: { bn: "ই-জিপি সদস্য ব্যাংক (জামানতের জন্য)", en: "e-GP member bank (for tender security)" }, type: "text", example: { bn: "নমুনা ব্যাংক পিএলসি", en: "Sample Bank PLC" } },
     ],
   },
   {
     id: "finance",
-    icon: "🏦",
+    icon: Landmark,
     title: { bn: "আর্থিক সামর্থ্য (তরল সম্পদ)", en: "Financial capacity (liquid assets)" },
     paper: { bn: "ব্যাংকের ক্রেডিট লাইন চিঠি বা ঋণ মঞ্জুরিপত্র", en: "Bank credit line letter or credit sanction letter" },
     why: { bn: "পূর্ত কাজে সাধারণ ব্যাংক স্টেটমেন্ট তরল সম্পদ হিসেবে গণ্য হয় না।", en: "For works, a plain bank statement does not count as liquid assets." },
@@ -296,7 +297,7 @@ export const sections: Section[] = [
   },
   {
     id: "audit",
-    icon: "📊",
+    icon: ChartColumn,
     title: { bn: "অডিট রিপোর্ট", en: "Audit report" },
     paper: { bn: "চার্টার্ড অ্যাকাউন্ট্যান্ট দ্বারা অডিট করা ব্যালান্স শিট ও লাভ-ক্ষতি", en: "Balance sheet and profit & loss audited by a chartered accountant" },
     why: { bn: "ডেটা শিটে যত বছরের চাওয়া হয়, তত বছরের লাগে।", en: "Needed for the number of years the Data Sheet asks for." },
@@ -309,7 +310,7 @@ export const sections: Section[] = [
   },
   {
     id: "experience",
-    icon: "🏁",
+    icon: Flag,
     title: { bn: "কাজ সমাপ্তি সনদ", en: "Work completion certificates" },
     paper: { bn: "ক্রয়কারী অফিসের ‘Work Completion Certificate’", en: "'Work Completion Certificate' from the procuring office" },
     why: { bn: "একই ধরনের কাজের অভিজ্ঞতা ও কাজের মূল্য প্রমাণ করে।", en: "Proves similar work experience and the value of past jobs." },
@@ -328,7 +329,7 @@ export const sections: Section[] = [
   },
   {
     id: "payments",
-    icon: "💵",
+    icon: Banknote,
     title: { bn: "পরিশোধ সনদ (টার্নওভার)", en: "Payment certificates (turnover)" },
     paper: { bn: "ক্রয়কারী অফিসের ‘Certificate of Payments’", en: "'Certificate of Payments' from the procuring office" },
     why: { bn: "ডেটা শিট অনুযায়ী পরিশোধ সনদই নির্মাণ টার্নওভার হিসেবে ধরা হয়।", en: "The Data Sheet counts payment certificates as construction turnover." },
@@ -343,7 +344,7 @@ export const sections: Section[] = [
   },
   {
     id: "personnel",
-    icon: "👷",
+    icon: HardHat,
     title: { bn: "জনবল (সিভি)", en: "Key personnel (CVs)" },
     paper: { bn: "ই-জিপির নির্ধারিত সিভি ফর্ম ও সনদ", en: "CVs on the e-GP CV form with certificates" },
     why: { bn: "সাইট ইঞ্জিনিয়ার, ফোরম্যান ইত্যাদির যোগ্যতা ও অভিজ্ঞতা।", en: "Qualifications and experience of the Site Engineer, Foreman and others." },
@@ -358,7 +359,7 @@ export const sections: Section[] = [
   },
   {
     id: "equipment",
-    icon: "🚜",
+    icon: Tractor,
     title: { bn: "যন্ত্রপাতি", en: "Equipment" },
     paper: { bn: "মালিকানা বা ভাড়ার চুক্তির কাগজ", en: "Ownership papers or hire / lease agreement" },
     why: { bn: "ডেটা শিটে যে যন্ত্রগুলো চাওয়া হয়, সেগুলো নিজের বা ভাড়ায় আছে কি না।", en: "Whether you own or can hire the machines the Data Sheet lists." },
@@ -372,7 +373,7 @@ export const sections: Section[] = [
   },
   {
     id: "commitments",
-    icon: "⏳",
+    icon: Hourglass,
     title: { bn: "চলমান কাজ", en: "Current works" },
     paper: { bn: "চলমান কাজের কার্যাদেশ / চুক্তিপত্র", en: "Work orders / contracts of ongoing works" },
     why: { bn: "টেন্ডার সক্ষমতার হিসাবে (A×N×1.25−B) বাকি কাজের মূল্য ‘B’ লাগে।", en: "The tender-capacity formula (A×N×1.25−B) needs the value of remaining work, 'B'." },

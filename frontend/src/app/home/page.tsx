@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BadgeCheck, Bell, CalendarClock, Gavel, ScanLine } from "lucide-react";
+import { BadgeCheck, Bell, CalendarClock, CircleX, Gavel, ScanLine } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { BigTile, Card, DocPill, daysBetween, useDate } from "@/components/ui";
 import { DEMO_TODAY, checks, docs, tenders } from "@/data/mock";
@@ -56,8 +56,8 @@ export default function Home() {
           {pick(next.office)} · {fmt(next.closes)}
         </p>
         <div className="mt-4 flex items-center justify-between rounded-2xl bg-white/12 px-4 py-3">
-          <span className="font-semibold">
-            ❌ {num(fails)} {t("check.fails")}
+          <span className="inline-flex items-center gap-1.5 font-semibold">
+            <CircleX size={18} aria-hidden /> {num(fails)} {t("check.fails")}
           </span>
           <span className="rounded-xl bg-white px-3 py-1.5 text-sm font-bold text-brand">{t("home.checkNow")}</span>
         </div>

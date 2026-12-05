@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Check, ListChecks, Smartphone, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, ListChecks, Smartphone, Sparkles, TriangleAlert } from "lucide-react";
 import { Logo } from "@/components/AppShell";
 import { ProfileForm } from "@/components/ProfileForm";
 import { useSettings, type Lang, type Mode } from "@/lib/settings";
@@ -172,8 +172,8 @@ export default function Onboarding() {
               <ProfileForm />
               {(s.workTypes.length === 0 || s.districts.length === 0) && (
                 <div className="mt-5 rounded-xl border-2 border-bad/40 bg-bad-soft p-3 text-[15px] font-semibold text-bad" role="status">
-                  {s.workTypes.length === 0 && <p>⚠️ {s.t("profile.needWork")}</p>}
-                  {s.districts.length === 0 && <p>⚠️ {s.t("profile.needPlace")}</p>}
+                  {s.workTypes.length === 0 && <p className="flex items-start gap-2"><TriangleAlert size={18} className="inline-block shrink-0 align-[-3px]" aria-hidden /> {s.t("profile.needWork")}</p>}
+                  {s.districts.length === 0 && <p className="flex items-start gap-2"><TriangleAlert size={18} className="inline-block shrink-0 align-[-3px]" aria-hidden /> {s.t("profile.needPlace")}</p>}
                 </div>
               )}
             </>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, ChevronRight, Info, Upload } from "lucide-react";
+import { Building2, ChevronRight, Construction, Info, Upload } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Card, PageTitle, daysBetween, useDate } from "@/components/ui";
 import { DEMO_TODAY, tenders, type Tender } from "@/data/mock";
@@ -66,8 +66,8 @@ export default function Tenders() {
                     {t("tenders.open")} <ChevronRight size={18} />
                   </span>
                 </div>
-                <p className="mt-2 text-xs font-semibold text-muted">
-                  🏗️ {t("tenders.works")} · <span className="font-mono">{x.std}</span>
+                <p className="mt-2 flex flex-wrap items-center gap-1 text-xs font-semibold text-muted">
+                  <Construction size={14} aria-hidden /> {t("tenders.works")} · <span className="font-mono">{x.std}</span>
                   {mode === "advanced" && <span className="font-mono"> · {x.id}</span>}
                 </p>
               </Card>

@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { ArrowLeft, Camera, Check, FileUp, Loader2, Lock, Plus } from "lucide-react";
+import { ArrowLeft, Camera, Check, FileUp, Loader2, Lock, PenLine, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Speak } from "@/components/Speak";
+import { Crop, SampleScan } from "@/components/Scan";
 import { Card } from "@/components/ui";
 import { demoListCounts, demoSectionState, sections, workLines, type Field } from "@/data/egp";
 import { useSettings } from "@/lib/settings";
@@ -20,6 +21,7 @@ export function SectionForm({ id }: { id: string }) {
   // Demo: sections already filled in the sample profile start "read"; others start empty.
   const prefilled = demoSectionState[id] !== "todo" || sectionsDone.includes(id);
   const [phase, setPhase] = useState<"empty" | "reading" | "read">(prefilled ? "read" : "empty");
+  const handSample = s.fields.find((f) => f.hand)?.example;
   const [entries, setEntries] = useState(s.list ? Math.max(1, demoListCounts[id] ?? 1) : 1);
 
   const onFile = () => {
@@ -39,8 +41,8 @@ export function SectionForm({ id }: { id: string }) {
       </Link>
 
       <div className="flex items-start gap-3">
-        <span className="text-5xl leading-none" aria-hidden>
-          {s.icon}
+        <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand" aria-hidden>
+          <s.icon size={34} />
         </span>
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-bold leading-tight">{pick(s.title)}</h1>
@@ -83,6 +85,8 @@ export function SectionForm({ id }: { id: string }) {
           <span className="font-semibold">{t("tprofile.reading")}</span>
         </Card>
       )}
+
+      {phase === "read" && <SampleScan hand={handSample ? pick(handSample) : undefined} />}
 
       {/* Fields */}
       <h2 className="mt-6 text-lg font-semibold">{phase === "read" ? t("tprofile.weRead") : t("tprofile.fill")}</h2>
@@ -152,8 +156,8 @@ function FieldInput({ f, filled }: { f: Field; filled: boolean }) {
         )}
       </span>
       {f.hand && !own && (
-        <span className="mb-1 block rounded-lg bg-warn-soft px-2.5 py-1.5 text-sm font-semibold text-warn">
-          ✍️ {t("tprofile.hand")}
+        <span className="mb-1 flex items-center gap-2 rounded-lg bg-warn-soft px-2.5 py-1.5 text-sm font-semibold text-warn">
+          <PenLine size={16} aria-hidden /> {t("tprofile.hand")}
         </span>
       )}
       {f.type === "select" ? (
@@ -166,14 +170,17 @@ function FieldInput({ f, filled }: { f: Field; filled: boolean }) {
           ))}
         </select>
       ) : (
-        <input
-          value={shown}
-          onChange={(e) => setOwn(e.target.value)}
-          placeholder={`${t("tprofile.example")}: ${pick(f.example)}`}
-          inputMode={f.type === "number" || f.type === "money" ? "numeric" : undefined}
-          readOnly={f.sensitive}
-          className={inputCls}
-        />
+        <span className="flex items-center gap-2">
+          {filled && <Crop hand={f.hand ? pick(f.example) : undefined} />}
+          <input
+            value={shown}
+            onChange={(e) => setOwn(e.target.value)}
+            placeholder={`${t("tprofile.example")}: ${pick(f.example)}`}
+            inputMode={f.type === "number" || f.type === "money" ? "numeric" : undefined}
+            readOnly={f.sensitive}
+            className={inputCls}
+          />
+        </span>
       )}
       {f.hint && <span className="mt-1 block text-sm text-muted">{pick(f.hint)}</span>}
     </label>
